@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
+    <meta charset="UTF-8">
+
+    <title>지도 마커 가이드 · 수종별</title>
+
+    <link rel="stylesheet" type="text/css" href="./css/XEIcon-2.2.0/xeicon.min.css">
+    <link rel="stylesheet" type="text/css" href="./css/reset.css">
+    <link rel="stylesheet" type="text/css" href="./css/variables.css">
+    <link rel="stylesheet" type="text/css" href="./css/layout.css">
+    <link rel="stylesheet" type="text/css" href="./css/component.css">
+    <link rel="stylesheet" type="text/css" href="./css/main.css">
+
+    <style>
+        body {
+            background: #f5f6f8;
+            padding: 4rem;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .l-mapguide {
+            max-width: 96rem;
+            margin: 0 auto;
+          
+        }
+
+        .l-mapguide__title {
+            margin-bottom: 0.8rem;
+            font-family: var(--font-family-point);
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+        }
+
+        .l-mapguide__desc {
+            margin-bottom: 3.2rem;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+        }
+
+        .l-mapguide__species {
+            margin-bottom: 2.4rem;
+            padding: 2.4rem;
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+        }
+
+        .l-mapguide__species-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .l-mapguide__dot {
+            flex-shrink: 0;
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            background: var(--lc);
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+        }
+
+        .l-mapguide__species-name {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+        }
+
+        .l-mapguide__species-key {
+            margin-left: 0.4rem;
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-light);
+        }
+
+        .l-mapguide__variants {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3.2rem;
+        }
+
+        .l-mapguide__variant {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            min-width: 10rem;
+        }
+
+        .l-mapguide__stage {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            width: 10rem;
+            height: 11rem;
+            overflow: visible;
+            padding-bottom: 1.2rem;
+            background:
+                linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 1.6rem 1.6rem;
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+
+        /* 가이드용: absolute → 스테이지 안에 고정 */
+        .l-mapguide__stage .c-mapviz__marker {
+            position: relative;
+            left: auto;
+            top: auto;
+            transform: none;
+        }
+
+        .l-mapguide__label {
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-light);
+        }
+
+        .l-mapguide__section-title {
+            margin: 4.8rem 0 0.8rem;
+            font-family: var(--font-family-point);
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+        }
+
+        .l-mapguide__section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .l-mapguide__section-desc {
+            margin-bottom: 2.4rem;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+        }
+
+        .l-mapguide__zone {
+            margin-bottom: 2.4rem;
+            padding: 2.4rem;
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+        }
+
+        .l-mapguide__zone-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .l-mapguide__zone-meta {
+            margin: 0 0 1.6rem;
+            font-size: var(--font-size-xs);
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .l-mapguide__zone-meta code {
+            padding: 0.1rem 0.4rem;
+            font-family: var(--font-family-num);
+            font-size: 1.1rem;
+            background: #f1f5f9;
+            border-radius: var(--radius-xs);
+            color: var(--color-text);
+        }
+
+        .l-mapguide__zone-stage {
+            position: relative;
+            width: 100%;
+            height: 22rem;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 1.6rem 1.6rem;
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .l-mapguide__zone-stage .c-mapviz__route {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .l-mapguide__zone-stage .c-mapviz__marker {
+            position: absolute;
+            transform: translate(-50%, -78%);
+        }
+
+        /* ----- 구간명 시각화 가이드 ----- */
+        .l-mapguide__section-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+            gap: 0.8rem 1.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .l-mapguide__section-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1.2rem;
+            background: #f8fafc;
+            border-radius: var(--radius-md);
+        }
+
+        .l-mapguide__section-swatch {
+            flex-shrink: 0;
+            width: 3.2rem;
+            height: 0.6rem;
+            border-radius: var(--radius-full);
+            background: var(--sc);
+        }
+
+        .l-mapguide__section-num {
+            flex-shrink: 0;
+            width: 2rem;
+            font-family: var(--font-family-num);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text-light);
+        }
+
+        .l-mapguide__section-name {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+        }
+
+        .l-mapguide__section-tag {
+            margin-left: auto;
+            padding: 0.2rem 0.6rem;
+            font-size: 1.1rem;
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-light);
+            background: #eef2f7;
+            border-radius: var(--radius-full);
+        }
+
+        .l-mapguide__section-tag--real {
+            color: #0f766e;
+            background: #ccfbf1;
+        }
+
+        .l-mapguide__section-preview {
+            position: relative;
+            width: 100%;
+            height: 36rem;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 1.6rem 1.6rem;
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .l-mapguide__section-preview .c-mapviz__route {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* 가이드: 툴팁 미리보기용 (호버 없이 표시) */
+        .l-mapguide__stage.is-tip-preview {
+            height: 14rem;
+            padding-top: 4rem;
+        }
+
+        .l-mapguide__cluster-preview {
+            position: relative;
+            width: 100%;
+            height: 28rem;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 1.6rem 1.6rem;
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .l-mapguide__cluster-preview .c-mapviz__cluster {
+            position: absolute;
+        }
+
+        .l-mapguide__cluster-preview .c-mapviz__marker {
+            position: absolute;
+            transform: translate(-50%, -78%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="l-mapguide">
+        <h1 class="l-mapguide__title">지도 시각화 디자인 가이드</h1>
+        <p class="l-mapguide__desc">개별 수목 마커 · 전정/간섭 구간 라인 · 작업구간명 · 지도 클러스터링</p>
+
+        <!-- ========== 1. 개별 수목 (halo) ========== -->
+        <h2 class="l-mapguide__section-title">1. 개별 수목 마커</h2>
+        <p class="l-mapguide__section-desc">전정시기·간섭예측이 <strong>단일 수목</strong>일 때 — halo 링으로 표시. 클릭 시 <strong>active</strong>(pin + 확대 + 하단 point2 베이스). 마우스오버 시 툴팁 표시.</p>
+
+        <!-- 호버 툴팁 미리보기 -->
+        <section class="l-mapguide__species">
+            <div class="l-mapguide__species-head">
+                <span class="l-mapguide__dot" style="--lc: #64748b" aria-hidden="true"></span>
+                <h2 class="l-mapguide__species-name">마우스오버 툴팁<span class="l-mapguide__species-key">.c-mapviz__tip</span></h2>
+            </div>
+            <div class="l-mapguide__variants">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage is-tip-preview">
+                        <button class="c-mapviz__marker" type="button" data-tree="ginkgo" aria-label="은행나무">
+                            <img src="./img/ic_tree-ginkgo.png" alt="">
+                            <span class="c-mapviz__tip">
+                                <span class="c-mapviz__tip-dot" aria-hidden="true"></span>
+                                <strong>은행나무</strong>
+                            </span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">기본 (수종색 + 이름)</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage is-tip-preview">
+                        <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="ginkgo" aria-label="은행나무 전정시기">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-ginkgo.png" alt="">
+                            <span class="c-mapviz__tip c-mapviz__tip--prune">
+                                <span class="c-mapviz__tip-dot" aria-hidden="true"></span>
+                                <strong>은행나무</strong>
+                                <span class="c-mapviz__tip-sep" aria-hidden="true">|</span>
+                                <span class="c-mapviz__tip-tag">전정시기</span>
+                            </span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage is-tip-preview">
+                        <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="fringe" aria-label="이팝나무 간섭예측">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-fringe.png" alt="">
+                            <span class="c-mapviz__tip c-mapviz__tip--interfere">
+                                <span class="c-mapviz__tip-dot" aria-hidden="true"></span>
+                                <strong>이팝나무</strong>
+                                <span class="c-mapviz__tip-sep" aria-hidden="true">|</span>
+                                <span class="c-mapviz__tip-tag">간섭예측</span>
+                            </span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="l-mapguide__species" data-tree="cherry">
+            <div class="l-mapguide__species-head">
+                <span class="l-mapguide__dot" style="--lc: var(--color-tree-cherry)" aria-hidden="true"></span>
+                <h2 class="l-mapguide__species-name">왕벚나무<span class="l-mapguide__species-key">cherry</span></h2>
+            </div>
+            <div class="l-mapguide__variants">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker" type="button" data-tree="cherry" aria-label="왕벚나무">
+                            <img src="./img/ic_tree-cherry.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">기본</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker is-active" type="button" data-tree="cherry" aria-label="왕벚나무 선택">
+                            <img src="./img/ic_tree-cherry.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">선택 (active)</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="cherry" aria-label="왕벚나무 전정시기">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-cherry.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="cherry" aria-label="왕벚나무 간섭예측">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-cherry.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 이팝나무 ===== -->
+        <section class="l-mapguide__species" data-tree="fringe">
+            <div class="l-mapguide__species-head">
+                <span class="l-mapguide__dot" style="--lc: var(--color-tree-fringe)" aria-hidden="true"></span>
+                <h2 class="l-mapguide__species-name">이팝나무<span class="l-mapguide__species-key">fringe</span></h2>
+            </div>
+            <div class="l-mapguide__variants">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker" type="button" data-tree="fringe" aria-label="이팝나무">
+                            <img src="./img/ic_tree-fringe.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">기본</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="fringe" aria-label="이팝나무 전정시기">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-fringe.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="fringe" aria-label="이팝나무 간섭예측">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-fringe.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 느티나무 ===== -->
+        <section class="l-mapguide__species" data-tree="zelkova">
+            <div class="l-mapguide__species-head">
+                <span class="l-mapguide__dot" style="--lc: var(--color-tree-zelkova)" aria-hidden="true"></span>
+                <h2 class="l-mapguide__species-name">느티나무<span class="l-mapguide__species-key">zelkova</span></h2>
+            </div>
+            <div class="l-mapguide__variants">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker" type="button" data-tree="zelkova" aria-label="느티나무">
+                            <img src="./img/ic_tree-zelkova.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">기본</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="zelkova" aria-label="느티나무 전정시기">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-zelkova.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="zelkova" aria-label="느티나무 간섭예측">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-zelkova.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 은행나무 ===== -->
+        <section class="l-mapguide__species" data-tree="ginkgo">
+            <div class="l-mapguide__species-head">
+                <span class="l-mapguide__dot" style="--lc: var(--color-tree-ginkgo)" aria-hidden="true"></span>
+                <h2 class="l-mapguide__species-name">은행나무<span class="l-mapguide__species-key">ginkgo</span></h2>
+            </div>
+            <div class="l-mapguide__variants">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker" type="button" data-tree="ginkgo" aria-label="은행나무">
+                            <img src="./img/ic_tree-ginkgo.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">기본</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker is-active" type="button" data-tree="ginkgo" aria-label="은행나무 선택">
+                            <img src="./img/ic_tree-ginkgo.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">선택 (active)</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="ginkgo" aria-label="은행나무 전정시기">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-ginkgo.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="ginkgo" aria-label="은행나무 간섭예측">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-ginkgo.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 버즘나무 ===== -->
+        <section class="l-mapguide__species" data-tree="plane">
+            <div class="l-mapguide__species-head">
+                <span class="l-mapguide__dot" style="--lc: var(--color-tree-plane)" aria-hidden="true"></span>
+                <h2 class="l-mapguide__species-name">버즘나무<span class="l-mapguide__species-key">plane</span></h2>
+            </div>
+            <div class="l-mapguide__variants">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker" type="button" data-tree="plane" aria-label="버즘나무">
+                            <img src="./img/ic_tree-plane.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">기본</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="plane" aria-label="버즘나무 전정시기">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-plane.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="plane" aria-label="버즘나무 간섭예측">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-plane.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 목백합나무 ===== -->
+        <section class="l-mapguide__species" data-tree="tulip">
+            <div class="l-mapguide__species-head">
+                <span class="l-mapguide__dot" style="--lc: var(--color-tree-tulip)" aria-hidden="true"></span>
+                <h2 class="l-mapguide__species-name">목백합나무<span class="l-mapguide__species-key">tulip</span></h2>
+            </div>
+            <div class="l-mapguide__variants">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker" type="button" data-tree="tulip" aria-label="목백합나무">
+                            <img src="./img/ic_tree-tulip.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">기본</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="tulip" aria-label="목백합나무 전정시기">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-tulip.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage">
+                        <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="tulip" aria-label="목백합나무 간섭예측">
+                            <span class="c-mapviz__halo" aria-hidden="true">
+                                <span class="c-mapviz__halo-glow"></span>
+                                <span class="c-mapviz__halo-ring"></span>
+                            </span>
+                            <img src="./img/ic_tree-tulip.png" alt="">
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. 구간 라인 ========== -->
+        <h2 class="l-mapguide__section-title">2. 구간 라인</h2>
+        <p class="l-mapguide__section-desc">전정시기·간섭예측이 <strong>구간(복수 수목)</strong>일 때 — soft aura + 밴드 + 코어 실선 3겹 Polyline. 구간 위 수목은 기본 마커(halo 없음)</p>
+
+        <!-- 전정시기 구간 -->
+        <section class="l-mapguide__zone" data-zone="prune">
+            <div class="l-mapguide__zone-head">
+                <span class="l-mapguide__dot" style="--lc: var(--map-zone-prune)" aria-hidden="true"></span>
+                <h3 class="l-mapguide__species-name">전정시기 구간<span class="l-mapguide__species-key">prune · #F39D2C</span></h3>
+            </div>
+            <p class="l-mapguide__zone-meta">
+                코어 <code>--map-zone-prune</code> ·
+                밴드 <code>--map-zone-prune-band</code> ·
+                aura <code>--map-zone-prune-glow</code> ·
+                두께 <code>3 / 16 / 32</code> + blur 6px · 끝단 round
+            </p>
+            <div class="l-mapguide__zone-stage" aria-hidden="true">
+                <svg class="c-mapviz__route c-mapviz__route--prune" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                    <path class="c-mapviz__route-glow" d="M 12 72 C 28 58, 42 48, 55 42 S 78 30, 88 26"></path>
+                    <path class="c-mapviz__route-band" d="M 12 72 C 28 58, 42 48, 55 42 S 78 30, 88 26"></path>
+                    <path class="c-mapviz__route-line" d="M 12 72 C 28 58, 42 48, 55 42 S 78 30, 88 26"></path>
+                </svg>
+                <button class="c-mapviz__marker" type="button" data-tree="ginkgo" style="left:14%; top:70%;" aria-label="은행나무">
+                    <img src="./img/ic_tree-ginkgo.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="ginkgo" style="left:30%; top:56%;" aria-label="은행나무">
+                    <img src="./img/ic_tree-ginkgo.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="ginkgo" style="left:46%; top:46%;" aria-label="은행나무">
+                    <img src="./img/ic_tree-ginkgo.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="ginkgo" style="left:62%; top:38%;" aria-label="은행나무">
+                    <img src="./img/ic_tree-ginkgo.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="ginkgo" style="left:78%; top:30%;" aria-label="은행나무">
+                    <img src="./img/ic_tree-ginkgo.png" alt="">
+                </button>
+            </div>
+        </section>
+
+        <!-- 간섭예측 구간 -->
+        <section class="l-mapguide__zone" data-zone="interfere">
+            <div class="l-mapguide__zone-head">
+                <span class="l-mapguide__dot" style="--lc: var(--map-zone-interfere)" aria-hidden="true"></span>
+                <h3 class="l-mapguide__species-name">간섭예측 구간<span class="l-mapguide__species-key">interfere · #EC4248</span></h3>
+            </div>
+            <p class="l-mapguide__zone-meta">
+                코어 <code>--map-zone-interfere</code> ·
+                밴드 <code>--map-zone-interfere-band</code> ·
+                aura <code>--map-zone-interfere-glow</code> ·
+                두께 <code>3 / 16 / 32</code> + blur 6px · 끝단 round
+            </p>
+            <div class="l-mapguide__zone-stage" aria-hidden="true">
+                <svg class="c-mapviz__route c-mapviz__route--interfere" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                    <path class="c-mapviz__route-glow" d="M 12 28 C 28 40, 42 52, 55 60 S 78 72, 88 76"></path>
+                    <path class="c-mapviz__route-band" d="M 12 28 C 28 40, 42 52, 55 60 S 78 72, 88 76"></path>
+                    <path class="c-mapviz__route-line" d="M 12 28 C 28 40, 42 52, 55 60 S 78 72, 88 76"></path>
+                </svg>
+                <button class="c-mapviz__marker" type="button" data-tree="cherry" style="left:14%; top:30%;" aria-label="왕벚나무">
+                    <img src="./img/ic_tree-cherry.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="cherry" style="left:30%; top:42%;" aria-label="왕벚나무">
+                    <img src="./img/ic_tree-cherry.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="cherry" style="left:46%; top:54%;" aria-label="왕벚나무">
+                    <img src="./img/ic_tree-cherry.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="cherry" style="left:62%; top:64%;" aria-label="왕벚나무">
+                    <img src="./img/ic_tree-cherry.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="cherry" style="left:78%; top:72%;" aria-label="왕벚나무">
+                    <img src="./img/ic_tree-cherry.png" alt="">
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== 3. 작업구간명 시각화 ========== -->
+        <h2 class="l-mapguide__section-title">3. 작업구간명 시각화</h2>
+        <p class="l-mapguide__section-desc">
+            작업구간 총 <strong>11개소</strong> — 필터 구간명 ON 시 단색 실선 + 구간명 라벨로 표시.<br>
+            DB 저장 형식: <code>시점-종점</code> (예: <code>용전네거리-중리네거리</code>). 1~4는 확정, 5~11은 퍼블 임시명.
+        </p>
+
+        <section class="l-mapguide__zone" data-zone="section-name">
+            <div class="l-mapguide__zone-head">
+                <span class="l-mapguide__dot" style="--lc: #64748b" aria-hidden="true"></span>
+                <h3 class="l-mapguide__species-name">구간 색상 팔레트<span class="l-mapguide__species-key">--map-section-01 ~ 11</span></h3>
+            </div>
+            <p class="l-mapguide__zone-meta">
+                실선 두께 <code>--map-section-line-weight: 5</code> · 끝단 round · 라벨은 구간 중앙 블랙 텍스트
+            </p>
+
+            <ul class="l-mapguide__section-list">
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">01</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-01)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">용전네거리-중리네거리</span>
+                    <span class="l-mapguide__section-tag l-mapguide__section-tag--real">확정</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">02</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-02)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">성남네거리-용전네거리</span>
+                    <span class="l-mapguide__section-tag l-mapguide__section-tag--real">확정</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">03</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-03)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">동서교-성남네거리</span>
+                    <span class="l-mapguide__section-tag l-mapguide__section-tag--real">확정</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">04</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-04)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">대동오거리-동서교</span>
+                    <span class="l-mapguide__section-tag l-mapguide__section-tag--real">확정</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">05</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-05)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">중리네거리-송촌네거리</span>
+                    <span class="l-mapguide__section-tag">임시</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">06</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-06)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">송촌네거리-비래네거리</span>
+                    <span class="l-mapguide__section-tag">임시</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">07</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-07)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">비래네거리-법동네거리</span>
+                    <span class="l-mapguide__section-tag">임시</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">08</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-08)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">가양오거리-대동오거리</span>
+                    <span class="l-mapguide__section-tag">임시</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">09</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-09)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">판암네거리-가양오거리</span>
+                    <span class="l-mapguide__section-tag">임시</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">10</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-10)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">용운동네거리-판암네거리</span>
+                    <span class="l-mapguide__section-tag">임시</span>
+                </li>
+                <li class="l-mapguide__section-item">
+                    <span class="l-mapguide__section-num">11</span>
+                    <span class="l-mapguide__section-swatch" style="--sc: var(--map-section-11)" aria-hidden="true"></span>
+                    <span class="l-mapguide__section-name">자양네거리-용운동네거리</span>
+                    <span class="l-mapguide__section-tag">임시</span>
+                </li>
+            </ul>
+
+            <!-- 미리보기: 라인 + 라벨 -->
+            <div class="l-mapguide__section-preview" aria-hidden="true">
+                <svg class="c-mapviz__route" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                    <!-- 01 용전네거리-중리네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-01)" d="M 58 8 L 72 18"></path>
+                    <!-- 02 성남네거리-용전네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-02)" d="M 48 22 L 58 8"></path>
+                    <!-- 03 동서교-성남네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-03)" d="M 42 40 L 48 22"></path>
+                    <!-- 04 대동오거리-동서교 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-04)" d="M 38 58 L 42 40"></path>
+                    <!-- 05 중리네거리-송촌네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-05)" d="M 72 18 L 86 28"></path>
+                    <!-- 06 송촌네거리-비래네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-06)" d="M 86 28 L 92 42"></path>
+                    <!-- 07 비래네거리-법동네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-07)" d="M 92 42 L 90 58"></path>
+                    <!-- 08 가양오거리-대동오거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-08)" d="M 28 72 L 38 58"></path>
+                    <!-- 09 판암네거리-가양오거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-09)" d="M 18 84 L 28 72"></path>
+                    <!-- 10 용운동네거리-판암네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-10)" d="M 8 90 L 18 84"></path>
+                    <!-- 11 자양네거리-용운동네거리 -->
+                    <path class="c-mapviz__section-line" stroke="var(--map-section-11)" d="M 22 94 L 8 90"></path>
+                </svg>
+
+                <span class="c-mapviz__section-label" style="left:66%; top:11%;">용전네거리-중리네거리</span>
+                <span class="c-mapviz__section-label" style="left:56%; top:14%;">성남네거리-용전네거리</span>
+                <span class="c-mapviz__section-label" style="left:52%; top:30%;">동서교-성남네거리</span>
+                <span class="c-mapviz__section-label" style="left:48%; top:48%;">대동오거리-동서교</span>
+                <span class="c-mapviz__section-label" style="left:80%; top:22%;">중리네거리-송촌네거리</span>
+                <span class="c-mapviz__section-label" style="left:90%; top:34%;">송촌네거리-비래네거리</span>
+                <span class="c-mapviz__section-label" style="left:88%; top:50%;">비래네거리-법동네거리</span>
+                <span class="c-mapviz__section-label" style="left:40%; top:64%;">가양오거리-대동오거리</span>
+                <span class="c-mapviz__section-label" style="left:30%; top:78%;">판암네거리-가양오거리</span>
+                <span class="c-mapviz__section-label" style="left:18%; top:86%;">용운동네거리-판암네거리</span>
+                <span class="c-mapviz__section-label" style="left:22%; top:94%;">자양네거리-용운동네거리</span>
+            </div>
+        </section>
+
+        <!-- ========== 4. 지도 클러스터링 ========== -->
+        <h2 class="l-mapguide__section-title" id="guide-cluster">4. 지도 클러스터링</h2>
+        <p class="l-mapguide__section-desc">
+            줌아웃 시 인접 수목을 묶은 클러스터 마커 · 카카오 <code>Clusterer</code> CustomOverlay 스펙<br>
+            크기: <strong>sm 2~9</strong> · <strong>md 10~49</strong> · <strong>lg 50+</strong><br>
+            상태 색: <strong>일반(green)</strong> · <strong>전정(orange)</strong> · <strong>간섭(red)</strong> · <strong>혼재(좌전정·우간섭 반반)</strong>
+        </p>
+
+        <section class="l-mapguide__zone" data-zone="cluster">
+            <div class="l-mapguide__zone-head">
+                <span class="l-mapguide__dot" style="--lc: var(--map-cluster-bg)" aria-hidden="true"></span>
+                <h3 class="l-mapguide__species-name">클러스터 크기<span class="l-mapguide__species-key">.c-mapviz__cluster</span></h3>
+            </div>
+            <p class="l-mapguide__zone-meta">
+                구조: soft ring + 원형 body + 개수 · 클릭 시 줌인(개발) · hover 시 ring 확대
+            </p>
+
+            <div class="l-mapguide__variants" style="margin-bottom: 2.4rem;">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage" style="align-items: center;">
+                        <button class="c-mapviz__cluster" type="button" aria-label="수목 5그루 클러스터" style="position: relative; left: auto; top: auto; transform: none;">
+                            <span class="c-mapviz__cluster-ring" aria-hidden="true"></span>
+                            <span class="c-mapviz__cluster-body">
+                                <span class="c-mapviz__cluster-count">5</span>
+                            </span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">sm · 2~9</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage" style="align-items: center;">
+                        <button class="c-mapviz__cluster c-mapviz__cluster--md" type="button" aria-label="수목 24그루 클러스터" style="position: relative; left: auto; top: auto; transform: none;">
+                            <span class="c-mapviz__cluster-ring" aria-hidden="true"></span>
+                            <span class="c-mapviz__cluster-body">
+                                <span class="c-mapviz__cluster-count">24</span>
+                            </span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">md · 10~49</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage" style="align-items: center;">
+                        <button class="c-mapviz__cluster c-mapviz__cluster--lg" type="button" aria-label="수목 128그루 클러스터" style="position: relative; left: auto; top: auto; transform: none;">
+                            <span class="c-mapviz__cluster-ring" aria-hidden="true"></span>
+                            <span class="c-mapviz__cluster-body">
+                                <span class="c-mapviz__cluster-count">128</span>
+                            </span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">lg · 50+</span>
+                </div>
+            </div>
+
+            <div class="l-mapguide__zone-head">
+                <span class="l-mapguide__dot" style="--lc: var(--map-cluster-interfere)" aria-hidden="true"></span>
+                <h3 class="l-mapguide__species-name">상태별 색상<span class="l-mapguide__species-key">prune / interfere / mixed</span></h3>
+            </div>
+            <p class="l-mapguide__zone-meta">
+                전정만 <code>--prune</code> · 간섭만 <code>--interfere</code> · 둘 다 <code>--mixed</code>(좌 #F39D2C / 우 #EC4248 반반)
+            </p>
+
+            <div class="l-mapguide__variants" style="margin-bottom: 2.4rem;">
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage" style="align-items: center;">
+                        <button class="c-mapviz__cluster c-mapviz__cluster--md" type="button" aria-label="일반 36" style="position: relative; left: auto; top: auto; transform: none;">
+                            <span class="c-mapviz__cluster-ring" aria-hidden="true"></span>
+                            <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">36</span></span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">일반</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage" style="align-items: center;">
+                        <button class="c-mapviz__cluster c-mapviz__cluster--md c-mapviz__cluster--prune" type="button" aria-label="전정 57" style="position: relative; left: auto; top: auto; transform: none;">
+                            <span class="c-mapviz__cluster-ring" aria-hidden="true"></span>
+                            <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">57</span></span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">전정시기</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage" style="align-items: center;">
+                        <button class="c-mapviz__cluster c-mapviz__cluster--md c-mapviz__cluster--interfere" type="button" aria-label="간섭 125" style="position: relative; left: auto; top: auto; transform: none;">
+                            <span class="c-mapviz__cluster-ring" aria-hidden="true"></span>
+                            <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">125</span></span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">간섭예측</span>
+                </div>
+                <div class="l-mapguide__variant">
+                    <div class="l-mapguide__stage" style="align-items: center;">
+                        <button class="c-mapviz__cluster c-mapviz__cluster--md c-mapviz__cluster--mixed" type="button" aria-label="혼재 84" style="position: relative; left: auto; top: auto; transform: none;">
+                            <span class="c-mapviz__cluster-ring" aria-hidden="true"></span>
+                            <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">84</span></span>
+                        </button>
+                    </div>
+                    <span class="l-mapguide__label">혼재 (반반)</span>
+                </div>
+            </div>
+
+            <div class="l-mapguide__zone-head" style="border-bottom: 0; margin-bottom: 1.2rem; padding-bottom: 0;">
+                <h3 class="l-mapguide__species-name">지도 배치 예시</h3>
+            </div>
+            <div class="l-mapguide__cluster-preview" aria-hidden="true">
+                <button class="c-mapviz__cluster c-mapviz__cluster--lg" type="button" style="left: 28%; top: 38%;" aria-label="128">
+                    <span class="c-mapviz__cluster-ring"></span>
+                    <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">128</span></span>
+                </button>
+                <button class="c-mapviz__cluster c-mapviz__cluster--md c-mapviz__cluster--interfere" type="button" style="left: 62%; top: 32%;" aria-label="125">
+                    <span class="c-mapviz__cluster-ring"></span>
+                    <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">125</span></span>
+                </button>
+                <button class="c-mapviz__cluster c-mapviz__cluster--prune" type="button" style="left: 72%; top: 58%;" aria-label="57">
+                    <span class="c-mapviz__cluster-ring"></span>
+                    <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">57</span></span>
+                </button>
+                <button class="c-mapviz__cluster c-mapviz__cluster--md c-mapviz__cluster--mixed" type="button" style="left: 42%; top: 68%;" aria-label="84">
+                    <span class="c-mapviz__cluster-ring"></span>
+                    <span class="c-mapviz__cluster-body"><span class="c-mapviz__cluster-count">84</span></span>
+                </button>
+
+                <button class="c-mapviz__marker" type="button" data-tree="ginkgo" style="left: 78%; top: 78%;" aria-label="은행나무">
+                    <img src="./img/ic_tree-ginkgo.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="cherry" style="left: 84%; top: 72%;" aria-label="왕벚나무">
+                    <img src="./img/ic_tree-cherry.png" alt="">
+                </button>
+                <button class="c-mapviz__marker" type="button" data-tree="fringe" style="left: 88%; top: 80%;" aria-label="이팝나무">
+                    <img src="./img/ic_tree-fringe.png" alt="">
+                </button>
+            </div>
+        </section>
+
+    </div>
+</body>
+
+</html>

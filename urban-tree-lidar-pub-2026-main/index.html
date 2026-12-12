@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
+    <meta charset="UTF-8">
+
+    <title>차량기반 도심 수목 유지관리를 위한 LIDAR · AI기반 통합플랫폼</title>
+
+    <!-- CSS 링크 -->
+    <link rel="stylesheet" type="text/css" href="./css/XEIcon-2.2.0/xeicon.min.css">
+    <link rel="stylesheet" type="text/css" href="./css/reset.css">
+    <link rel="stylesheet" type="text/css" href="./css/variables.css">
+    <link rel="stylesheet" type="text/css" href="./css/layout.css">
+    <link rel="stylesheet" type="text/css" href="./css/component.css">
+    <link rel="stylesheet" type="text/css" href="./css/main.css">
+    <link rel="stylesheet" type="text/css" href="./css/sub.css">
+    <link rel="stylesheet" href="./css/swiper-bundle.min.css"/> <!-- swiper.js -->
+
+    <!-- JS 링크 -->
+    <script src="./js/lib/chart.umd.min.js" defer></script>
+    <script src="./js/lib/swiper-bundle.min.js" defer></script>
+    <script src="./js/common.js" defer></script>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/sub.js" defer></script>
+</head>
+
+<body>
+    <div class="l-app">
+
+        <!-- 사이드 네비 -->
+        <aside class="l-sidebar" id="lSidebar" aria-label="주 메뉴">
+            <div class="l-sidebar__brand">
+                <a class="l-sidebar__logo" href="./index.html">
+                    <span class="l-sidebar__logo-text">
+                        <strong>LiDAR·AI</strong> 통합플랫폼
+                    </span>
+                </a>
+                <button
+                    class="l-sidebar__toggle"
+                    type="button"
+                    aria-label="메뉴 접기"
+                    aria-controls="lSidebar"
+                    aria-expanded="true"
+                    data-sidebar-toggle
+                ></button>
+            </div>
+
+            <nav class="l-sidebar__nav">
+                <ul class="l-sidebar__list">
+                    <!-- 1Depth: 메인 (HOME) - 단독 active = 그라데이션 -->
+                    <li class="l-sidebar__item">
+                        <a class="l-sidebar__link is-home is-active" href="./index.html" title="메인(HOME)">
+                            <span class="l-sidebar__icon l-sidebar__icon--home" aria-hidden="true"></span>
+                            <span class="l-sidebar__text">HOME</span>
+                        </a>
+                    </li>
+
+                    <!-- 1Depth: 수목관리 -->
+                    <li class="l-sidebar__item">
+                        <button class="l-sidebar__link l-sidebar__link--toggle" type="button" title="수목관리" data-menu-toggle>
+                            <span class="l-sidebar__icon l-sidebar__icon--tree" aria-hidden="true"></span>
+                            <span class="l-sidebar__text">수목관리</span>
+                            <span class="l-sidebar__chevron" aria-hidden="true"></span>
+                        </button>
+                        <ul class="l-sidebar__sub">
+                            <li>
+                                <a class="l-sidebar__link l-sidebar__link--depth2" href="./sub01수목정보관리_vr00.html">수목 정보 관리</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 1Depth: AI 분석 -->
+                    <li class="l-sidebar__item">
+                        <button class="l-sidebar__link l-sidebar__link--toggle" type="button" title="AI 분석" data-menu-toggle>
+                            <span class="l-sidebar__icon l-sidebar__icon--chart" aria-hidden="true"></span>
+                            <span class="l-sidebar__text">AI 분석</span>
+                            <span class="l-sidebar__chevron" aria-hidden="true"></span>
+                        </button>
+                        <ul class="l-sidebar__sub">
+                            <!-- 2Depth: 수목 분석 -->
+                            <li class="l-sidebar__item">
+                                <button class="l-sidebar__link l-sidebar__link--depth2 l-sidebar__link--toggle" type="button" data-menu-toggle>
+                                    <span class="l-sidebar__text">수목 분석</span>
+                                    <span class="l-sidebar__chevron" aria-hidden="true"></span>
+                                </button>
+                                <ul class="l-sidebar__sub l-sidebar__sub--depth3">
+                                    <li>
+                                        <a class="l-sidebar__link l-sidebar__link--depth3" href="#">수목 객체 탐지</a>
+                                    </li>
+                                    <li>
+                                        <a class="l-sidebar__link l-sidebar__link--depth3" href="#">수목 생장 예측</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <!-- 2Depth -->
+                            <li class="l-sidebar__item">
+                                <button class="l-sidebar__link l-sidebar__link--depth2 l-sidebar__link--toggle" type="button" data-menu-toggle>
+                                    <span class="l-sidebar__text">위험/간섭 분석</span>
+                                    <span class="l-sidebar__chevron" aria-hidden="true"></span>
+                                </button>
+                                <ul class="l-sidebar__sub l-sidebar__sub--depth3">
+                                    <li>
+                                        <a class="l-sidebar__link l-sidebar__link--depth3" href="#">간섭 예측</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="l-sidebar__item">
+                                <button class="l-sidebar__link l-sidebar__link--depth2 l-sidebar__link--toggle" type="button" data-menu-toggle>
+                                    <span class="l-sidebar__text">유지 관리 예측</span>
+                                    <span class="l-sidebar__chevron" aria-hidden="true"></span>
+                                </button>
+                                <ul class="l-sidebar__sub l-sidebar__sub--depth3">
+                                    <li>
+                                        <a class="l-sidebar__link l-sidebar__link--depth3" href="#">전정 시기 예측</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- ≤480px: 사이드 네비 하단 알림·로그아웃 -->
+            <div class="l-sidebar__utils">
+                <button class="l-sidebar__util has-alarm" type="button">
+                    <span class="l-sidebar__util-icon l-sidebar__util-icon--bell" aria-hidden="true"></span>
+                    <span class="l-sidebar__util-text">알림</span>
+                </button>
+                <button class="l-sidebar__util" type="button">
+                    <span class="l-sidebar__util-icon l-sidebar__util-icon--logout" aria-hidden="true"></span>
+                    <span class="l-sidebar__util-text">로그아웃</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 오른쪽: top네비 + 컨텐츠 -->
+        <div class="l-wrap">
+            <!-- TOP 네비 -->
+            <header class="l-header">
+
+                <!-- 숨겨져있다가 사이드네비 접히면 노출되는 로고 -->
+                <div class="l-header__left">
+                    <a class="l-header__logo" href="./index.html">
+                        <span class="l-header__logo-text">
+                            <span class="l-header__logo-text-sub">차량 기반 도심 수목 유지관리를 위한</span>
+                            <span class="l-header__logo-text-main"><strong>LiDAR·AI</strong> 기반 통합플랫폼</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- 현재 페이지 표시 (1~3 depth: li만 추가/삭제) -->
+                <nav class="l-header__page" aria-label="현재 위치">
+                    <ol class="l-header__breadcrumb">
+                        <li class="l-header__breadcrumb-item" aria-current="page">HOME</li>
+                    </ol>
+                </nav>
+
+                <!-- 사용자 정보, 알림, 로그아웃 버튼 -->
+                <div class="l-header__utils">
+                    <span class="l-header__user">관리자 <strong>홍길동</strong>님</span>
+                    <span class="l-header__divider" aria-hidden="true"></span>
+                    <button class="l-header__icon l-header__icon--bell has-alarm" type="button" aria-label="알림"></button>
+                    <button class="l-header__icon l-header__icon--logout" type="button" aria-label="로그아웃"></button>
+                </div>
+
+                <!-- 모바일(≤1000px): 햄버거 → 사이드 메뉴 -->
+                <button
+                    class="l-header__menu"
+                    type="button"
+                    aria-label="메뉴 열기"
+                    aria-controls="lSidebar"
+                    aria-expanded="false"
+                    data-mobile-nav-toggle
+                ></button>
+            </header>
+
+            <!-- 컨텐츠 영역 (수목정보 패널 + 메인) -->
+            <div class="l-body">
+                <!-- 수목정보 패널 (탑네비 아래 · 왼쪽 네비 옆) -->
+                <aside class="l-treepanel" id="lTreepanel" aria-label="수목정보" aria-hidden="true">
+                    <div class="l-treepanel__inner">
+
+                        <!-- 헤더 (모바일: 드래그 핸들 포함) -->
+                        <div class="l-treepanel__header" data-treepanel-drag>
+                            <div class="l-treepanel__handle" aria-hidden="true"></div>
+                            <h2 class="l-treepanel__title">수목정보</h2>
+                        </div>
+
+                        <!-- 패널 내부 콘텐츠 -->
+                        <div class="l-treepanel__body">
+
+                            <div class="l-treepanel__detail">
+                                <div class="l-treepanel__label">Tree Detail · LIDAR-AI</div>
+                                <h3 class="l-treepanel__name">
+                                     은행나무
+                                     <span class="l-treepanel__subname">Ginkgo biloba · 겉씨식물 · 낙엽성 교목</span>
+                                </h3>
+                            </div>
+
+                            <div class="l-treepanel__content">
+
+                                <p class="l-treepanel__desc">
+                                    은행나무는 겉씨식물에 속하는 낙엽성 교목이다. 공손수·압각수로도 부른다. 한국, 중국, 일본 등지에 분포하며, 가을에 잎이 노랗게 물들어 가로수 등으로 널리 활용된다. 은행나무문에서 유일하게 멸종하지 않고 현재까지 명맥이 이어져 온 나무이다
+                                </p>
+
+                                <!-- 수목사진 -->
+                                <div class="l-treepanel__photo swiper">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide">
+                                            <img src="./img/img_extree01.jpg" alt="은행나무">
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <img src="./img/img_extree02.png" alt="은행나무">
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <img src="./img/img_extree03.png" alt="은행나무">
+                                        </div>
+                                        <div class="swiper-slide">
+                                            <img src="./img/img_extree04.png" alt="은행나무">
+                                        </div>
+                                    </div>
+
+
+                                    <!-- 슬라이드 좌우 버튼 (마우스오버 시 표시) -->
+                                    <div class="l-treepanel__photo-nav">
+                                        <button class="l-treepanel__photo-nav-prev" type="button" aria-label="이전 사진">
+                                            <span class="l-treepanel__photo-nav-icon" aria-hidden="true"></span>
+                                        </button>
+                                        <button class="l-treepanel__photo-nav-next" type="button" aria-label="다음 사진">
+                                            <span class="l-treepanel__photo-nav-icon" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+
+                                    <!-- 슬라이드 넘버링 -->
+                                    <div class="l-treepanel__photo-count" aria-live="polite"><span class="l-treepanel__photo-count-current">01</span> / 04</div>
+                                </div>
+
+                                
+
+                                <!-- 도로 정보 -->
+                                <section class="l-treepanel__card is-open">
+                                    <button class="l-treepanel__card-head" type="button" data-treepanel-card-toggle aria-expanded="true">
+                                        <span class="l-treepanel__card-icon l-treepanel__card-icon--road" aria-hidden="true"></span>
+                                        <span class="l-treepanel__card-title">도로 정보</span>
+                                        <span class="l-treepanel__card-chevron" aria-hidden="true"></span>
+                                    </button>
+                                    <div class="l-treepanel__card-body">
+                                        <dl class="l-treepanel__dl">
+                                            <div class="l-treepanel__row">
+                                                <dt>구간명</dt>
+                                                <dd>000000</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>기타 정보</dt>
+                                                <dd>-</dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+                                </section>
+
+                                <!-- 수목 생육 정보 -->
+                                <section class="l-treepanel__card is-open">
+                                    <button class="l-treepanel__card-head" type="button" data-treepanel-card-toggle aria-expanded="true">
+                                        <span class="l-treepanel__card-icon l-treepanel__card-icon--growth" aria-hidden="true"></span>
+                                        <span class="l-treepanel__card-title">수목 생육 정보</span>
+                                        <span class="l-treepanel__card-chevron" aria-hidden="true"></span>
+                                    </button>
+                                    <div class="l-treepanel__card-body">
+                                        <dl class="l-treepanel__dl">
+                                            <div class="l-treepanel__row">
+                                                <dt>수고</dt>
+                                                <dd>12.4 m</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>수관고</dt>
+                                                <dd>8.2 m</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>지하고</dt>
+                                                <dd>12.4 m</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>근원지름</dt>
+                                                <dd>8.2 m</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>수관폭</dt>
+                                                <dd>12.4 m</dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+                                </section>
+
+                                <!-- 수목관리 -->
+                                <section class="l-treepanel__card is-open">
+                                    <button class="l-treepanel__card-head" type="button" data-treepanel-card-toggle aria-expanded="true">
+                                        <span class="l-treepanel__card-icon l-treepanel__card-icon--manage" aria-hidden="true"></span>
+                                        <span class="l-treepanel__card-title">수목 관리</span>
+                                        <span class="l-treepanel__card-chevron" aria-hidden="true"></span>
+                                    </button>
+                                    <div class="l-treepanel__card-body">
+                                        <dl class="l-treepanel__dl">
+                                            <div class="l-treepanel__row">
+                                                <dt>가지치기</dt>
+                                                <dd>-</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>병충해 방제</dt>
+                                                <dd>-</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>외과 수술</dt>
+                                                <dd>-</dd>
+                                            </div>
+                                            <div class="l-treepanel__row">
+                                                <dt>점검</dt>
+                                                <dd>-</dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="l-treepanel__fold"
+                        type="button"
+                        aria-label="수목정보 패널 닫기"
+                        data-treepanel-close
+                    ></button>
+                </aside>
+
+
+        
+
+
+                <main class="l-main">
+                    <!-- 지도 영역 (카카오맵 API 삽입 / 퍼블: 임시 이미지 + 시각화 오버레이) -->
+                    <div class="l-main__map" id="kakaoMap">
+                        <img class="l-main__map-bg" src="./img/img_exmap.png" alt="지도">
+                    </div>
+
+                    <!-- 예시 영역 -->
+                    <div class="c-mapviz" data-mapviz>
+                        <div class="c-mapviz__zones" aria-hidden="true"></div>
+                        <div class="c-mapviz__markers">
+                            <!-- 기본: 수종 컬러 + 이름만 -->
+                            <button class="c-mapviz__marker" type="button" data-tree="cherry" style="left:58%; top:52%;" aria-label="왕벚나무">
+                                <img src="./img/ic_tree-cherry.png" alt="">
+                                <span class="c-mapviz__tip">
+                                    <span class="c-mapviz__tip-dot" aria-hidden="true"></span>
+                                    <strong>왕벚나무</strong>
+                                </span>
+                            </button>
+
+                            <!-- 전정시기: 닷 + 이름 + 전정시기 -->
+                            <button class="c-mapviz__marker c-mapviz__marker--prune" type="button" data-tree="ginkgo" style="left:48%; top:42%;" aria-label="은행나무 전정시기">
+                                <span class="c-mapviz__halo" aria-hidden="true">
+                                    <span class="c-mapviz__halo-glow"></span>
+                                    <span class="c-mapviz__halo-ring"></span>
+                                </span>
+                                <img src="./img/ic_tree-ginkgo.png" alt="">
+                                <span class="c-mapviz__tip c-mapviz__tip--prune">
+                                    <span class="c-mapviz__tip-dot" aria-hidden="true"></span>
+                                    <strong>은행나무</strong>
+                                    <span class="c-mapviz__tip-sep" aria-hidden="true">|</span>
+                                    <span class="c-mapviz__tip-tag">전정시기</span>
+                                </span>
+                            </button>
+
+                            <!-- 간섭예측: 닷 + 이름 + 간섭예측 -->
+                            <button class="c-mapviz__marker c-mapviz__marker--interfere" type="button" data-tree="fringe" style="left:38%; top:55%;" aria-label="이팝나무 간섭예측">
+                                <span class="c-mapviz__halo" aria-hidden="true">
+                                    <span class="c-mapviz__halo-glow"></span>
+                                    <span class="c-mapviz__halo-ring"></span>
+                                </span>
+                                <img src="./img/ic_tree-fringe.png" alt="">
+                                <span class="c-mapviz__tip c-mapviz__tip--interfere">
+                                    <span class="c-mapviz__tip-dot" aria-hidden="true"></span>
+                                    <strong>이팝나무</strong>
+                                    <span class="c-mapviz__tip-sep" aria-hidden="true">|</span>
+                                    <span class="c-mapviz__tip-tag">간섭예측</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+      
+                    <!-- 지도 시각화 필터 -->
+                    <div class="c-mapfilter">
+                        <button class="c-mapfilter__trigger" type="button" data-mapfilter-toggle aria-expanded="true">
+                            <span class="c-mapfilter__icon" aria-hidden="true"></span>
+                            <span class="c-mapfilter__text">지도 시각화 필터</span>
+                            <span class="c-mapfilter__badge" aria-hidden="true">5</span>
+                            <span class="c-mapfilter__chevron" aria-hidden="true"></span>
+                        </button>
+
+                        <div class="c-mapfilter__panel">
+
+                            <div class="c-mapfilter__panel-header">
+                                <h2 class="c-mapfilter__panel-title">시각화 설정</h2>
+                                <button class="c-mapfilter__reset" type="button" data-mapfilter-reset>
+                                    <span class="c-mapfilter__reset-icon" aria-hidden="true"></span>
+                                    초기화
+                                </button>
+                            </div>
+
+                            <div class="c-mapfilter__panel-body">
+                        
+                                <!-- 구간 시각화 -->
+                                <section class="c-mapfilter__section">
+                                    <h3 class="c-mapfilter__section-title">구간 시각화</h3>
+                                    <ul class="c-mapfilter__list">
+                                        <li class="c-mapfilter__row">
+                                            <span class="c-mapfilter__icon--name" aria-hidden="true"></span>
+                                            <span class="c-mapfilter__label">구간명</span>
+                                            <label class="c-mapfilter__switch">
+                                                <input type="checkbox" checked data-mapfilter-switch data-mapfilter-layer="label">
+                                                <span class="c-mapfilter__switch-ui" aria-hidden="true"></span>
+                                                <span class="c-mapfilter__sr">구간명 표시</span>
+                                            </label>
+                                        </li>
+                                        <li class="c-mapfilter__row">
+                                            <span class="c-mapfilter__swatch c-mapfilter__swatch--warning" aria-hidden="true"></span>
+                                            <span class="c-mapfilter__label">전정시기 구간</span>
+                                            <label class="c-mapfilter__switch">
+                                                <input type="checkbox" checked data-mapfilter-switch data-mapfilter-layer="prune">
+                                                <span class="c-mapfilter__switch-ui" aria-hidden="true"></span>
+                                                <span class="c-mapfilter__sr">전정시기 구간 표시</span>
+                                            </label>
+                                        </li>
+                                        <li class="c-mapfilter__row">
+                                            <span class="c-mapfilter__swatch c-mapfilter__swatch--danger" aria-hidden="true"></span>
+                                            <span class="c-mapfilter__label">간섭예측 구간</span>
+                                            <label class="c-mapfilter__switch">
+                                                <input type="checkbox" checked data-mapfilter-switch data-mapfilter-layer="interfere">
+                                                <span class="c-mapfilter__switch-ui" aria-hidden="true"></span>
+                                                <span class="c-mapfilter__sr">간섭예측 구간 표시</span>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <!-- 상·하행 -->
+                                <section class="c-mapfilter__section">
+                                    <h3 class="c-mapfilter__section-title">수목 종류</h3>
+                                    <ul class="c-mapfilter__list">
+                                        <li class="c-mapfilter__row">
+                                            <span class="c-mapfilter__dir c-mapfilter__dir--up" aria-hidden="true"></span>
+                                            <span class="c-mapfilter__label">상행</span>
+                                            <label class="c-mapfilter__switch">
+                                                <input type="checkbox" checked data-mapfilter-switch data-mapfilter-layer="up">
+                                                <span class="c-mapfilter__switch-ui" aria-hidden="true"></span>
+                                                <span class="c-mapfilter__sr">상행 표시</span>
+                                            </label>
+                                        </li>
+                                        <li class="c-mapfilter__row">
+                                            <span class="c-mapfilter__dir c-mapfilter__dir--down" aria-hidden="true"></span>
+                                            <span class="c-mapfilter__label">하행</span>
+                                            <label class="c-mapfilter__switch">
+                                                <input type="checkbox" checked data-mapfilter-switch data-mapfilter-layer="down">
+                                                <span class="c-mapfilter__switch-ui" aria-hidden="true"></span>
+                                                <span class="c-mapfilter__sr">하행 표시</span>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                </section>
+
+                                <!-- 수목 종류 (칩) -->
+                                <section class="c-mapfilter__section">
+                                    <h3 class="c-mapfilter__section-title">수목 종류</h3>
+                                    <div class="c-mapfilter__chips">
+                                        <button class="c-mapfilter__chip is-active" type="button" data-mapfilter-chip data-tree="cherry">
+                                            <span class="c-mapfilter__chip-inner">
+                                                <span class="c-mapfilter__dot dynamic" style="--lc: var(--color-tree-cherry)" aria-hidden="true"></span>
+                                                왕벚나무
+                                            </span>
+                                        </button>
+                                        <button class="c-mapfilter__chip is-active" type="button" data-mapfilter-chip data-tree="fringe">
+                                            <span class="c-mapfilter__chip-inner">
+                                                <span class="c-mapfilter__dot dynamic" style="--lc: var(--color-tree-fringe)" aria-hidden="true"></span>
+                                                이팝나무
+                                            </span>
+                                        </button>
+                                        <button class="c-mapfilter__chip is-active" type="button" data-mapfilter-chip data-tree="zelkova">
+                                            <span class="c-mapfilter__chip-inner">
+                                                <span class="c-mapfilter__dot dynamic" style="--lc: var(--color-tree-zelkova)" aria-hidden="true"></span>
+                                                느티나무
+                                            </span>
+                                        </button>
+                                        <button class="c-mapfilter__chip is-active" type="button" data-mapfilter-chip data-tree="ginkgo">
+                                            <span class="c-mapfilter__chip-inner">
+                                                <span class="c-mapfilter__dot dynamic" style="--lc: var(--color-tree-ginkgo)" aria-hidden="true"></span>
+                                                은행나무
+                                            </span>
+                                        </button>
+                                        <button class="c-mapfilter__chip" type="button" data-mapfilter-chip data-tree="plane">
+                                            <span class="c-mapfilter__chip-inner">
+                                                <span class="c-mapfilter__dot dynamic" style="--lc: var(--color-tree-plane)" aria-hidden="true"></span>
+                                                버즘나무
+                                            </span>
+                                        </button>
+                                        <button class="c-mapfilter__chip" type="button" data-mapfilter-chip data-tree="tulip">
+                                            <span class="c-mapfilter__chip-inner">
+                                                <span class="c-mapfilter__dot dynamic" style="--lc: var(--color-tree-tulip)" aria-hidden="true"></span>
+                                                목백합나무
+                                            </span>
+                                        </button>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- 우측 사이드 메뉴 -->
+        <aside class="l-sidemenu" aria-label="사이드 메뉴">
+            <button class="l-sidemenu__item" type="button" data-sidemenu="manage" aria-pressed="false">
+                <span class="l-sidemenu__icon l-sidemenu__icon--manage" aria-hidden="true"></span>
+                <span class="l-sidemenu__text">수목관리</span>
+            </button>
+            <button class="l-sidemenu__item" type="button" data-sidemenu="alert" aria-pressed="false">
+                <span class="l-sidemenu__icon l-sidemenu__icon--alert" aria-hidden="true"></span>
+                <span class="l-sidemenu__text">위험예측</span>
+            </button>
+            <button class="l-sidemenu__item" type="button" data-sidemenu="report" aria-pressed="false">
+                <span class="l-sidemenu__icon l-sidemenu__icon--report" aria-hidden="true"></span>
+                <span class="l-sidemenu__text">레포트</span>
+            </button>
+        </aside>
+
+        <!-- 우측 사이드 패널 (내부 콘텐츠는 추후) -->
+        <aside class="l-panel" id="lPanel" aria-label="사이드 패널" aria-hidden="true">
+            <div class="l-panel__header">
+                <span class="l-panel__icon l-panel__icon--manage" data-panel-icon aria-hidden="true"></span>
+                <h2 class="l-panel__title" data-panel-title>수목관리 현황</h2>
+                <button class="l-panel__close" type="button" aria-label="패널 닫기" data-panel-close></button>
+            </div>
+            <div class="l-panel__body">
+                <!-- 수목관리 -->
+                <div class="l-panel__view is-active" data-panel-view="manage">
+
+                    <div class="c-card">
+                        <div class="c-card__header">
+                            <h3 class="c-card__title">전체 수목 현황</h3>
+                        </div>
+                        <div class="c-card__body">
+                            <div class="c-card__count">
+                                <div class="c-card__count-inner">
+                                    <div class="c-card__count-value">18,732</div>
+                                    <div class="c-card__count-unit">그루</div>
+                                </div>
+                                <div class="c-card__count-visual"><img src="./img/img_rightmenu_visual.png" alt=""></div>
+                            </div>
+                            <div class="c-card__label">
+                                <span class="c-card__label-icon"></span>
+                                <span class="c-card__label-text">전주대비 +2.3%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c-card">
+                        <div class="c-card__header">
+                            <h3 class="c-card__title">수종별 현황 (상위 5종)</h3>
+                            <span class="c-card__badge">(단위 : 그루)</span>
+                        </div>
+                        <div class="c-card__body">
+                            <div class="c-card__chart">
+                                <canvas id="chartSpeciesTop5" aria-label="수종별 현황 상위 5종 차트"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c-card">
+                        <div class="c-card__header">
+                            <h3 class="c-card__title">주요 수목 관리 현황</h3>
+                            <button class="c-card__more" type="button">
+                                더보기
+                                <span class="c-card__more-icon" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <div class="c-card__body">
+                            <div class="c-card__summary">
+                                <div class="c-card__summary-item">
+                                    <span class="c-card__summary-title">전체 작업</span>
+                                    <span class="c-card__summary-value">18<strong>건</strong></span>
+                                </div>
+                                <div class="c-card__summary-item">
+                                    <span class="c-card__summary-title">진행중</span>
+                                    <span class="c-card__summary-value c-card__summary-value--point">12<strong>건</strong></span>
+                                </div>
+                                <div class="c-card__summary-item">
+                                    <span class="c-card__summary-title">평균 진행률</span>
+                                    <span class="c-card__summary-value">62<strong>%</strong></span>
+                                </div>                                
+                            </div>
+                            <ul class="c-progress-list">
+                                <li class="c-progress">
+                                    <div class="c-progress__top">
+                                        <div class="c-progress__title">
+                                            <span class="c-progress__icon c-progress__icon--cut" aria-hidden="true"></span>
+                                            전정 작업
+                                        </div>
+                                        <div class="c-progress__meta">
+                                            <span class="c-progress__count">6 / 8건</span>
+                                            <strong class="c-progress__percent">75%</strong>
+                                        </div>
+                                    </div>
+                                    <div class="c-progress__bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="전정 작업 진행률">
+                                        <span class="c-progress__fill" style="width: 75%"></span>
+                                    </div>
+                                </li>
+
+                                <li class="c-progress">
+                                    <div class="c-progress__top">
+                                        <div class="c-progress__title">
+                                            <span class="c-progress__icon c-progress__icon--cs" aria-hidden="true"></span>
+                                            민원 처리
+                                        </div>
+                                        <div class="c-progress__meta">
+                                            <span class="c-progress__count">4 / 6건</span>
+                                            <strong class="c-progress__percent">66%</strong>
+                                        </div>
+                                    </div>
+                                    <div class="c-progress__bar" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="민원 처리 진행률">
+                                        <span class="c-progress__fill" style="width: 66%"></span>
+                                    </div>
+                                </li>
+
+                                <li class="c-progress">
+                                    <div class="c-progress__top">
+                                        <div class="c-progress__title">
+                                            <span class="c-progress__icon c-progress__icon--check" aria-hidden="true"></span>
+                                            점검 작업
+                                        </div>
+                                        <div class="c-progress__meta">
+                                            <span class="c-progress__count">2 / 4건</span>
+                                            <strong class="c-progress__percent">50%</strong>
+                                        </div>
+                                    </div>
+                                    <div class="c-progress__bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="점검 작업 진행률">
+                                        <span class="c-progress__fill" style="width: 50%"></span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 위험예측 -->
+                <div class="l-panel__view" data-panel-view="alert">
+                    <ul class="alert-list">
+                        <li class="alert-item">
+                            <div class="alert-item__head">
+                                <span class="alert-item__badge alert-item__badge--danger">위험</span>
+                                <span class="alert-item__date">예측일 2024.05.22</span>
+                            </div>
+                            <div class="alert-item__body">
+                                <div class="alert-item__info">
+                                    <strong class="alert-item__title">
+                                        <span class="alert-item__icon" aria-hidden="true"></span>
+                                        전선 간섭 위험 예측
+                                    </strong>
+                                    <p class="alert-item__id">ID : 2024-0758</p>
+                                    <p class="alert-item__addr">서울 강남구 테헤란로 123</p>
+                                </div>
+                                <div class="alert-item__thumb">
+                                    <img src="./img/img_extree01.jpg" alt="">
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="alert-item">
+                            <div class="alert-item__head">
+                                <span class="alert-item__badge alert-item__badge--warning">주의</span>
+                                <span class="alert-item__date">예측일 2024.05.20</span>
+                            </div>
+                            <div class="alert-item__body">
+                                <div class="alert-item__info">
+                                    <strong class="alert-item__title">
+                                        <span class="alert-item__icon" aria-hidden="true"></span>
+                                        시설물 간섭 우려
+                                    </strong>
+                                    <p class="alert-item__id">ID : 2024-0742</p>
+                                    <p class="alert-item__addr">서울 서초구 반포대로 45</p>
+                                </div>
+                                <div class="alert-item__thumb">
+                                    <img src="./img/img_extree01.jpg" alt="">
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="alert-item">
+                            <div class="alert-item__head">
+                                <span class="alert-item__badge alert-item__badge--danger">위험</span>
+                                <span class="alert-item__date">예측일 2024.05.18</span>
+                            </div>
+                            <div class="alert-item__body">
+                                <div class="alert-item__info">
+                                    <strong class="alert-item__title">
+                                        <span class="alert-item__icon" aria-hidden="true"></span>
+                                        전선 간섭 위험 예측
+                                    </strong>
+                                    <p class="alert-item__id">ID : 2024-0711</p>
+                                    <p class="alert-item__addr">서울 송파구 올림픽로 300</p>
+                                </div>
+                                <div class="alert-item__thumb">
+                                    <img src="./img/img_extree01.jpg" alt="">
+                                </div>
+                            </div>
+                        </li>
+
+                        <li class="alert-item">
+                            <div class="alert-item__head">
+                                <span class="alert-item__badge alert-item__badge--warning">주의</span>
+                                <span class="alert-item__date">예측일 2024.05.15</span>
+                            </div>
+                            <div class="alert-item__body">
+                                <div class="alert-item__info">
+                                    <strong class="alert-item__title">
+                                        <span class="alert-item__icon" aria-hidden="true"></span>
+                                        시설물 간섭 우려
+                                    </strong>
+                                    <p class="alert-item__id">ID : 2024-0698</p>
+                                    <p class="alert-item__addr">서울 마포구 월드컵북로 396</p>
+                                </div>
+                                <div class="alert-item__thumb">
+                                    <img src="./img/img_extree01.jpg" alt="">
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 레포트 -->
+                <div class="l-panel__view" data-panel-view="report">
+                    <div class="c-card">
+                        <div class="c-card__header">
+                            <h3 class="c-card__title">통계 데이터 시각화</h3>
+                        </div>
+                        <div class="c-card__body">
+                            <div class="report-charts">
+                                <div class="report-card">
+                                    <div class="report-card__inner">
+                                        <h4 class="report-card__title">수종 분포</h4>
+                                        <div class="report-donut">
+                                            <canvas id="chartReportSpecies" aria-label="수종 분포 차트"></canvas>
+                                            <div class="report-donut__center">
+                                                <strong class="report-donut__value">285</strong>
+                                                <span class="report-donut__label">총 수목 수</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ul class="report-legend">
+                                        <li class="report-legend__item">
+                                            <span class="report-legend__dot" style="background-color: var(--color-tree-cherry)"></span>
+                                            <span class="report-legend__name">왕벚나무</span>
+                                            <span class="report-legend__count">100</span>
+                                        </li>
+                                        <li class="report-legend__item">
+                                            <span class="report-legend__dot" style="background-color: var(--color-tree-fringe)"></span>
+                                            <span class="report-legend__name">이팝나무</span>
+                                            <span class="report-legend__count">70</span>
+                                        </li>
+                                        <li class="report-legend__item">
+                                            <span class="report-legend__dot" style="background-color: var(--color-tree-zelkova)"></span>
+                                            <span class="report-legend__name">느티나무</span>
+                                            <span class="report-legend__count">40</span>
+                                        </li>
+                                        <li class="report-legend__item">
+                                            <span class="report-legend__dot" style="background-color: var(--color-tree-ginkgo)"></span>
+                                            <span class="report-legend__name">은행나무</span>
+                                            <span class="report-legend__count">25</span>
+                                        </li>
+                                        <li class="report-legend__item">
+                                            <span class="report-legend__dot" style="background-color: var(--color-tree-plane)"></span>
+                                            <span class="report-legend__name">버즘나무</span>
+                                            <span class="report-legend__count">15</span>
+                                        </li>
+                                        <li class="report-legend__item">
+                                            <span class="report-legend__dot" style="background-color: var(--color-tree-tulip)"></span>
+                                            <span class="report-legend__name">목백합나무</span>
+                                            <span class="report-legend__count">4</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c-card risk-level" data-report-risk>
+                        <div class="c-card__header">
+                            <h3 class="c-card__title">예측 위험도 등급</h3>
+                        </div>
+                        <div class="c-card__body">
+                            <div class="report-period" role="tablist" aria-label="예측 시점 선택" data-report-period>
+                                <button
+                                    class="report-period__btn is-active"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="true"
+                                    data-report-period-btn="1"
+                                >
+                                    1년 후
+                                </button>
+                                <button
+                                    class="report-period__btn"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    data-report-period-btn="2"
+                                >
+                                    2년 후
+                                </button>
+                                <button
+                                    class="report-period__btn"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    data-report-period-btn="3"
+                                >
+                                    3년 후
+                                </button>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <div class="report-card__inner">
+                                <div class="report-donut">
+                                    <canvas id="chartReportRisk" aria-label="위험도 등급 차트"></canvas>
+                                    <div class="report-donut__center">
+                                        <strong class="report-donut__value" data-report-risk-total>490</strong>
+                                        <span class="report-donut__label">예측 대상 수목수</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="report-legend" data-report-risk-legend>
+                                <li class="report-legend__item">
+                                    <span class="report-legend__dot" style="background-color: var(--color-primary)"></span>
+                                    <span class="report-legend__name">정상</span>
+                                    <span class="report-legend__count" data-report-risk-legend-count="clear">75</span>
+                                </li>
+                                <li class="report-legend__item">
+                                    <span class="report-legend__dot" style="background-color: var(--color-warning)"></span>
+                                    <span class="report-legend__name">요주의</span>
+                                    <span class="report-legend__count" data-report-risk-legend-count="warning">19</span>
+                                </li>
+                                <li class="report-legend__item">
+                                    <span class="report-legend__dot" style="background-color: var(--color-danger)"></span>
+                                    <span class="report-legend__name">위험</span>
+                                    <span class="report-legend__count" data-report-risk-legend-count="critical">396</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="c-card__summary" data-report-risk-summary>
+                            <div class="c-card__summary-item">
+                                <span class="c-card__summary-value" data-report-risk-summary-changed>11</span>
+                                <span class="c-card__summary-title">상태 변화 수목</span>
+                            </div>
+                            <div class="c-card__summary-item">
+                                <span class="c-card__summary-value c-card__summary-value--danger" data-report-risk-summary-new-danger>9</span>
+                                <span class="c-card__summary-title">신규 위험 전환</span>
+                            </div>
+                            <div class="c-card__summary-item">
+                                <span class="c-card__summary-value" data-report-risk-summary-confidence>91.7<strong>%</strong></span>
+                                <span class="c-card__summary-title">평균 신뢰도</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="c-card">
+                        <div class="c-card__header">
+                            <h3 class="c-card__title">수목 상세 분석 내역</h3>
+                        </div>
+                        <div class="c-card__body">
+                            <div class="report-detail">
+                                <div class="report-table-scroll">
+                                    <table class="report-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>기준일자</th>
+                                                <th>구간명</th>
+                                                <th>수목수</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>R-6451</td>
+                                                <td>2026-06-10</td>
+                                                <td>중리네거리-용진네거리</td>
+                                                <td>245주</td>
+                                            </tr>
+                                            <tr>
+                                                <td>R-6450</td>
+                                                <td>2026-06-09</td>
+                                                <td>시청앞교차로-중앙로입구</td>
+                                                <td>198주</td>
+                                            </tr>
+                                            <tr>
+                                                <td>R-6449</td>
+                                                <td>2026-06-08</td>
+                                                <td>역전교차로-공원입구</td>
+                                                <td>156주</td>
+                                            </tr>
+                                            <tr>
+                                                <td>R-6448</td>
+                                                <td>2026-06-07</td>
+                                                <td>문화로사거리-시장앞</td>
+                                                <td>132주</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="report-summary">
+                                    <div class="report-summary__item">
+                                        총 수목 수 : <strong>245 주</strong>
+                                    </div>
+                                    <div class="report-summary__item">
+                                        위험도 등급 : <strong class="is-safe">정상</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="l-panel__footer" data-panel-footer hidden>
+                <button class="c-btn c-btn--primary c-btn--46 c-btn--full" type="button">
+                    <span class="report-download__icon" aria-hidden="true"></span>
+                    분석 레포트 다운로드
+                </button>
+            </div>
+        </aside>
+
+        <!-- 우측 사이드 패널 딤 (≤1260px 바텀 시트) -->
+        <div class="l-panel-dim" data-panel-close hidden></div>
+
+        <!-- 수목정보 패널 딤 (≤1260px 바텀 시트 · expanded일 때) -->
+        <div class="l-treepanel-dim" data-treepanel-close hidden></div>
+
+        <!-- 지도 시각화 필터 딤 (≤1260px 바텀 시트) -->
+        <div class="c-mapfilter-dim" data-mapfilter-close hidden></div>
+
+        <!-- 모바일 사이드 메뉴 딤 -->
+        <div class="l-sidebar-dim" data-mobile-nav-close hidden></div>
+    </div>
+</body>
+
+</html>

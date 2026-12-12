@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
+    <meta charset="UTF-8">
+
+    <title>컴포넌트 샘플 가이드 (삭제예정)</title>
+
+    <!-- CSS 링크 -->
+    <link rel="stylesheet" type="text/css" href="./css/XEIcon-2.2.0/xeicon.min.css">
+    <link rel="stylesheet" type="text/css" href="./css/reset.css">
+    <link rel="stylesheet" type="text/css" href="./css/variables.css">
+    <link rel="stylesheet" type="text/css" href="./css/component.css">
+
+    <style>
+        /* component.html 가이드용 임시 스타일 */
+        .guide {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: var(--spacing-3xl) var(--spacing-xl);
+        }
+
+        .guide__title {
+            margin-bottom: var(--spacing-sm);
+            font-family: var(--font-family-point);
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .guide__desc {
+            margin-bottom: var(--spacing-3xl);
+            font-size: var(--font-size-base);
+            color: var(--color-text-sub);
+        }
+
+        .guide__section {
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .guide__section-title {
+            margin-bottom: var(--spacing-20);
+            padding-bottom: var(--spacing-sm);
+            font-family: var(--font-family-point);
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--color-text);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .guide__row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-20);
+        }
+
+        .guide__block {
+            max-width: 40rem;
+        }
+
+        .guide__block + .guide__block {
+            margin-top: var(--spacing-lg);
+        }
+
+        .guide__code {
+            display: block;
+            margin-top: var(--spacing-sm);
+            font-family: ui-monospace, monospace;
+            font-size: var(--font-size-xs);
+            color: var(--color-text-light);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="guide">
+        <h1 class="guide__title">공통 컴포넌트</h1>
+        <p class="guide__desc">Input / Button / Field / Select / No data 샘플입니다. 페이지에서는 클래스를 조합해서 사용하세요.</p>
+
+        <!-- Field + Input -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">Field + Input</h2>
+
+            <div class="guide__block">
+                <div class="c-field">
+                    <label class="c-field__label" for="sampleId">아이디</label>
+                    <input
+                        class="c-input"
+                        type="text"
+                        id="sampleId"
+                        placeholder="아이디 또는 이메일을 입력하세요"
+                    >
+                </div>
+                <code class="guide__code">.c-field + .c-field__label + .c-input</code>
+            </div>
+
+            <div class="guide__block">
+                <div class="c-field">
+                    <label class="c-field__label" for="samplePw">비밀번호</label>
+                    <input
+                        class="c-input"
+                        type="password"
+                        id="samplePw"
+                        placeholder="비밀번호를 입력하세요"
+                    >
+                </div>
+                <code class="guide__code">.c-input (password)</code>
+            </div>
+
+            <div class="guide__block">
+                <div class="c-field">
+                    <label class="c-field__label" for="sampleError">에러 상태</label>
+                    <input
+                        class="c-input c-input--error"
+                        type="text"
+                        id="sampleError"
+                        value="잘못된 값"
+                    >
+                </div>
+                <code class="guide__code">.c-input.c-input--error</code>
+            </div>
+
+            <div class="guide__block">
+                <div class="c-field">
+                    <label class="c-field__label" for="sampleDisabled">비활성</label>
+                    <input
+                        class="c-input"
+                        type="text"
+                        id="sampleDisabled"
+                        value="입력 불가"
+                        disabled
+                    >
+                </div>
+                <code class="guide__code">.c-input[disabled]</code>
+            </div>
+
+            <div class="guide__row" style="margin-top: 2.4rem; flex-direction: column; max-width: 40rem;">
+                <div class="c-field">
+                    <label class="c-field__label">높이 44px</label>
+                    <input class="c-input c-input--44" type="text" placeholder="c-input--44">
+                </div>
+                <div class="c-field">
+                    <label class="c-field__label">높이 42px</label>
+                    <input class="c-input c-input--42" type="text" placeholder="c-input--42">
+                </div>
+                <div class="c-field">
+                    <label class="c-field__label">높이 40px</label>
+                    <input class="c-input c-input--40" type="text" placeholder="c-input--40">
+                </div>
+                <div class="c-field">
+                    <label class="c-field__label">높이 27px</label>
+                    <input class="c-input c-input--27" type="text" placeholder="c-input--27">
+                </div>
+                <code class="guide__code">.c-input--44 / --42 / --40 / --27</code>
+            </div>
+        </section>
+
+        <!-- Select -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">Select (커스텀)</h2>
+
+            <div class="guide__block">
+                <div class="c-field">
+                    <label class="c-field__label" id="sectionLabel">구간명</label>
+                    <div class="c-select is-open" data-select>
+                        <button
+                            class="c-select__trigger"
+                            type="button"
+                            aria-haspopup="listbox"
+                            aria-expanded="true"
+                            aria-labelledby="sectionLabel"
+                        >
+                            <span class="c-select__value is-placeholder">구간을 선택하세요</span>
+                            <span class="c-select__arrow" aria-hidden="true"></span>
+                        </button>
+                        <ul class="c-select__list" role="listbox">
+                            <li role="none">
+                                <button class="c-select__option is-active" type="button" role="option" aria-selected="true">송파네거리-봉천네거리</button>
+                            </li>
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">내대내로-둔산구</button>
+                            </li>
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">계룡로-문화로</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <code class="guide__code">.c-select + .c-select__trigger / .c-select__list / .c-select__option</code>
+            </div>
+
+            <div class="guide__block">
+                <div class="c-field">
+                    <label class="c-field__label">관할 기관</label>
+                    <div class="c-select" data-select>
+                        <button class="c-select__trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="c-select__value is-placeholder">관할 기관을 선택하세요</span>
+                            <span class="c-select__arrow" aria-hidden="true"></span>
+                        </button>
+                        <ul class="c-select__list" role="listbox">
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">서울특별시</button>
+                            </li>
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">대전광역시</button>
+                            </li>
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">부산광역시</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <code class="guide__code">.c-select (닫힘 상태)</code>
+            </div>
+
+            <div class="guide__block">
+                <div class="c-field">
+                    <label class="c-field__label">높이 40px</label>
+                    <div class="c-select c-select--40" data-select>
+                        <button class="c-select__trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="c-select__value is-placeholder">구간을 선택하세요</span>
+                            <span class="c-select__arrow" aria-hidden="true"></span>
+                        </button>
+                        <ul class="c-select__list" role="listbox">
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">송파네거리-봉천네거리</button>
+                            </li>
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">내대내로-둔산구</button>
+                            </li>
+                            <li role="none">
+                                <button class="c-select__option" type="button" role="option">계룡로-문화로</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <code class="guide__code">.c-select--40</code>
+            </div>
+        </section>
+
+        <!-- File -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">File (커스텀 파일 선택기)</h2>
+
+            <div class="guide__block" style="max-width: 56rem;">
+                <div class="c-file-field">
+                    <label class="c-file-field__label" for="sampleFileEmpty">LiDAR 파일 첨부</label>
+                    <div class="c-file" data-file>
+                        <input
+                            class="c-file__input"
+                            type="file"
+                            id="sampleFileEmpty"
+                            accept=".las,.laz"
+                        >
+                        <div class="c-file__display">
+                            <span class="c-file__name is-placeholder">파일첨부 (.las, .laz)</span>
+                            <button class="c-file__clear" type="button" aria-label="파일 삭제"></button>
+                        </div>
+                        <label class="c-file__btn" for="sampleFileEmpty">파일 선택</label>
+                    </div>
+                </div>
+                <code class="guide__code">.c-file-field + .c-file (비어 있음)</code>
+            </div>
+
+            <div class="guide__block" style="max-width: 56rem; margin-top: 2.4rem;">
+                <div class="c-file-field">
+                    <label class="c-file-field__label" for="sampleFileFilled">LiDAR 파일 첨부</label>
+                    <div class="c-file has-file" data-file>
+                        <input
+                            class="c-file__input"
+                            type="file"
+                            id="sampleFileFilled"
+                            accept=".las,.laz"
+                        >
+                        <div class="c-file__display">
+                            <span class="c-file__name">0306map.las</span>
+                            <button class="c-file__clear" type="button" aria-label="파일 삭제"></button>
+                        </div>
+                        <label class="c-file__btn" for="sampleFileFilled">파일 선택</label>
+                    </div>
+                </div>
+                <code class="guide__code">.c-file.has-file (파일 선택됨)</code>
+            </div>
+        </section>
+
+        <!-- Checkbox -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">Checkbox</h2>
+
+            <div class="guide__block">
+                <div class="c-check-group">
+                    <label class="c-check">
+                        <input class="c-check__input" type="checkbox" checked>
+                        <span class="c-check__box" aria-hidden="true"></span>
+                        <span class="c-check__label">수목</span>
+                    </label>
+                    <label class="c-check">
+                        <input class="c-check__input" type="checkbox" checked>
+                        <span class="c-check__box" aria-hidden="true"></span>
+                        <span class="c-check__label">전신주</span>
+                    </label>
+                    <label class="c-check">
+                        <input class="c-check__input" type="checkbox">
+                        <span class="c-check__box" aria-hidden="true"></span>
+                        <span class="c-check__label">가로등</span>
+                    </label>
+                </div>
+                <code class="guide__code">.c-check-group + .c-check / .c-check__input / .c-check__box / .c-check__label</code>
+            </div>
+        </section>
+
+        <!-- Pagination -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">Pagination</h2>
+
+            <div class="guide__block">
+                <nav class="c-paging" aria-label="페이지네이션 (기본)">
+                    <button class="c-paging__btn c-paging__btn--prev" type="button" aria-label="이전" disabled></button>
+                    <button class="c-paging__btn is-active" type="button" aria-current="page">1</button>
+                    <button class="c-paging__btn" type="button">2</button>
+                    <button class="c-paging__btn" type="button">3</button>
+                    <button class="c-paging__btn c-paging__btn--next" type="button" aria-label="다음"></button>
+                </nav>
+                <code class="guide__code">total ≤ 7 : 전체 페이지 표시</code>
+            </div>
+
+            <div class="guide__block" style="margin-top: 2.4rem;">
+                <nav class="c-paging" aria-label="페이지네이션 (많음)" data-paging data-total="20" data-current="1"></nav>
+                <code class="guide__code">total ≥ 8 : 1 … 주변 … 마지막 (텍스트 생략)</code>
+            </div>
+
+            <div class="guide__block" style="margin-top: 1.6rem;">
+                <nav class="c-paging" aria-label="페이지네이션 (중간)" data-paging data-total="20" data-current="10"></nav>
+                <code class="guide__code">예) current=10 → 1 … 9 10 11 … 20</code>
+            </div>
+
+            <div class="guide__block" style="margin-top: 1.6rem;">
+                <nav class="c-paging" aria-label="페이지네이션 (끝)" data-paging data-total="20" data-current="20"></nav>
+                <code class="guide__code">예) current=20 → 1 … 18 19 20</code>
+            </div>
+        </section>
+
+        <!-- Popup -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">Popup (레이어)</h2>
+
+            <div class="guide__block">
+                <button class="c-btn c-btn--primary c-btn--44" type="button" data-popup-open="guidePopup">
+                    팝업 열기
+                </button>
+                <code class="guide__code">버튼 클릭 → .c-popup.is-open</code>
+            </div>
+        </section>
+
+        <!-- 팝업 레이어 (가이드용) -->
+        <div class="c-popup" id="guidePopup" aria-hidden="true">
+            <div class="c-popup__overlay" data-popup-close></div>
+            <div
+                class="c-popup__dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="guidePopupTitle"
+            >
+                <header class="c-popup__header">
+                    <h2 class="c-popup__title" id="guidePopupTitle">수목 관리번호 검색</h2>
+                    <button class="c-popup__close" type="button" aria-label="닫기" data-popup-close></button>
+                </header>
+                <div class="c-popup__body">
+                    <!-- 내부 콘텐츠 영역 -->
+                </div>
+                <footer class="c-popup__footer">
+                    <!-- 하단 영역 (페이지네이션 등) -->
+                </footer>
+            </div>
+        </div>
+
+        <!-- Button -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">Button</h2>
+
+            <div class="guide__row">
+                <div>
+                    <button class="c-btn c-btn--primary" type="button">Primary</button>
+                    <code class="guide__code">.c-btn.c-btn--primary</code>
+                </div>
+                <div>
+                    <button class="c-btn" type="button">Default</button>
+                    <code class="guide__code">.c-btn</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--dark" type="button">dark</button>
+                    <code class="guide__code">.c-btn</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--secondary" type="button">Secondary</button>
+                    <code class="guide__code">.c-btn.c-btn--secondary</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--ghost" type="button">Ghost</button>
+                    <code class="guide__code">.c-btn.c-btn--ghost</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--danger" type="button">Danger</button>
+                    <code class="guide__code">.c-btn.c-btn--danger</code>
+                </div>
+            </div>
+
+            <div class="guide__row">
+                <div>
+                    <button class="c-btn c-btn--primary c-btn--44" type="button">44px</button>
+                    <code class="guide__code">.c-btn--44</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--primary c-btn--40" type="button">40px</button>
+                    <code class="guide__code">.c-btn--40</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--primary c-btn--38" type="button">38px</button>
+                    <code class="guide__code">.c-btn--38</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--primary c-btn--36" type="button">36px</button>
+                    <code class="guide__code">.c-btn--36</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--primary c-btn--32" type="button">32px</button>
+                    <code class="guide__code">.c-btn--32</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--primary c-btn--26" type="button">26px</button>
+                    <code class="guide__code">.c-btn--26</code>
+                </div>
+                <div>
+                    <button class="c-btn c-btn--primary" type="button" disabled>Disabled</button>
+                    <code class="guide__code">[disabled]</code>
+                </div>
+            </div>
+
+            <div class="guide__block">
+                <button class="c-btn c-btn--primary c-btn--full" type="button">플랫폼 로그인</button>
+                <code class="guide__code">.c-btn.c-btn--primary.c-btn--full</code>
+            </div>
+        </section>
+
+        <!-- No data -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">No data (데이터 없음)</h2>
+
+            <div class="guide__block" style="max-width: none;">
+
+
+                <!-- 해당 부분 사용하면 됨 -->
+                <div class="c-nodata">
+                    <img class="c-nodata__visual" src="./img/img_ai_nodata.png" alt="">
+                    <p class="c-nodata__title">검색 결과가 없습니다.</p>
+                    <p class="c-nodata__desc">입력하신 조건과 일치하는 데이터가 없습니다.</p>
+                </div>
+
+
+                <code class="guide__code">.c-nodata + .c-nodata__visual / .c-nodata__title / .c-nodata__desc</code>
+            </div>
+        </section>
+
+        <!-- 조합 예시 (로그인 폼) -->
+        <section class="guide__section">
+            <h2 class="guide__section-title">조합 예시 (로그인 폼)</h2>
+
+            <div class="guide__block" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="c-field">
+                    <label class="c-field__label" for="loginId">아이디</label>
+                    <input
+                        class="c-input"
+                        type="text"
+                        id="loginId"
+                        placeholder="아이디 또는 이메일을 입력하세요"
+                    >
+                </div>
+                <div class="c-field">
+                    <label class="c-field__label" for="loginPw">비밀번호</label>
+                    <input
+                        class="c-input"
+                        type="password"
+                        id="loginPw"
+                        placeholder="비밀번호를 입력하세요"
+                    >
+                </div>
+                <button class="c-btn c-btn--primary c-btn--full" type="button">플랫폼 로그인</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* 커스텀 셀렉트 가이드용 토글 */
+        (function () {
+            var selects = document.querySelectorAll("[data-select]");
+
+            selects.forEach(function (select) {
+                var trigger = select.querySelector(".c-select__trigger");
+                var valueEl = select.querySelector(".c-select__value");
+                var options = select.querySelectorAll(".c-select__option");
+
+                trigger.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    var isOpen = select.classList.contains("is-open");
+
+                    selects.forEach(function (other) {
+                        other.classList.remove("is-open");
+                        other.querySelector(".c-select__trigger").setAttribute("aria-expanded", "false");
+                    });
+
+                    if (!isOpen) {
+                        select.classList.add("is-open");
+                        trigger.setAttribute("aria-expanded", "true");
+                    }
+                });
+
+                options.forEach(function (option) {
+                    option.addEventListener("click", function () {
+                        options.forEach(function (item) {
+                            item.classList.remove("is-active");
+                            item.setAttribute("aria-selected", "false");
+                        });
+                        option.classList.add("is-active");
+                        option.setAttribute("aria-selected", "true");
+                        valueEl.textContent = option.textContent;
+                        valueEl.classList.remove("is-placeholder");
+                        select.classList.remove("is-open");
+                        trigger.setAttribute("aria-expanded", "false");
+                    });
+                });
+            });
+
+            document.addEventListener("click", function () {
+                selects.forEach(function (select) {
+                    select.classList.remove("is-open");
+                    select.querySelector(".c-select__trigger").setAttribute("aria-expanded", "false");
+                });
+            });
+        })();
+
+        /* 커스텀 파일 선택기 가이드용 */
+        (function () {
+            var files = document.querySelectorAll("[data-file]");
+
+            files.forEach(function (file) {
+                var input = file.querySelector(".c-file__input");
+                var nameEl = file.querySelector(".c-file__name");
+                var clearBtn = file.querySelector(".c-file__clear");
+                var placeholder = nameEl.dataset.placeholder || "파일첨부 (.las, .laz)";
+
+                if (nameEl.classList.contains("is-placeholder")) {
+                    nameEl.dataset.placeholder = nameEl.textContent;
+                } else {
+                    nameEl.dataset.placeholder = placeholder;
+                }
+
+                input.addEventListener("change", function () {
+                    if (input.files && input.files[0]) {
+                        nameEl.textContent = input.files[0].name;
+                        nameEl.classList.remove("is-placeholder");
+                        file.classList.add("has-file");
+                    }
+                });
+
+                clearBtn.addEventListener("click", function () {
+                    input.value = "";
+                    nameEl.textContent = nameEl.dataset.placeholder || placeholder;
+                    nameEl.classList.add("is-placeholder");
+                    file.classList.remove("has-file");
+                });
+            });
+        })();
+
+        /* 페이지네이션 — 다수 페이지 시 dot 규칙 */
+        (function () {
+            function buildPages(total, current) {
+                var pages = [];
+                var i;
+
+                if (total <= 7) {
+                    for (i = 1; i <= total; i++) pages.push(i);
+                    return pages;
+                }
+
+                pages.push(1);
+
+                var start = Math.max(2, current - 1);
+                var end = Math.min(total - 1, current + 1);
+
+                if (current <= 3) {
+                    start = 2;
+                    end = 3;
+                }
+
+                if (current >= total - 2) {
+                    start = total - 2;
+                    end = total - 1;
+                }
+
+                if (start > 2) pages.push("dots");
+
+                for (i = start; i <= end; i++) pages.push(i);
+
+                if (end < total - 1) pages.push("dots");
+
+                pages.push(total);
+                return pages;
+            }
+
+            function renderPaging(el) {
+                var total = Number(el.getAttribute("data-total")) || 1;
+                var current = Number(el.getAttribute("data-current")) || 1;
+                var pages = buildPages(total, current);
+                var html = "";
+
+                html +=
+                    '<button class="c-paging__btn c-paging__btn--prev" type="button" aria-label="이전"' +
+                    (current <= 1 ? " disabled" : "") +
+                    "></button>";
+
+                pages.forEach(function (page) {
+                    if (page === "dots") {
+                        html += '<span class="c-paging__dots" aria-hidden="true">…</span>';
+                        return;
+                    }
+
+                    html +=
+                        '<button class="c-paging__btn' +
+                        (page === current ? " is-active" : "") +
+                        '" type="button"' +
+                        (page === current ? ' aria-current="page"' : "") +
+                        ">" +
+                        page +
+                        "</button>";
+                });
+
+                html +=
+                    '<button class="c-paging__btn c-paging__btn--next" type="button" aria-label="다음"' +
+                    (current >= total ? " disabled" : "") +
+                    "></button>";
+
+                el.innerHTML = html;
+
+                el.querySelectorAll(".c-paging__btn:not(:disabled)").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        if (btn.classList.contains("c-paging__btn--prev")) {
+                            current -= 1;
+                        } else if (btn.classList.contains("c-paging__btn--next")) {
+                            current += 1;
+                        } else {
+                            current = Number(btn.textContent);
+                        }
+                        el.setAttribute("data-current", String(current));
+                        renderPaging(el);
+                    });
+                });
+            }
+
+            document.querySelectorAll("[data-paging]").forEach(renderPaging);
+        })();
+
+        /* 팝업 열기 / 닫기 */
+        (function () {
+            function openPopup(popup) {
+                popup.classList.add("is-open");
+                popup.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closePopup(popup) {
+                popup.classList.remove("is-open");
+                popup.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+            }
+
+            document.querySelectorAll("[data-popup-open]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var popup = document.getElementById(btn.getAttribute("data-popup-open"));
+                    if (popup) openPopup(popup);
+                });
+            });
+
+            document.querySelectorAll(".c-popup").forEach(function (popup) {
+                popup.querySelectorAll("[data-popup-close]").forEach(function (el) {
+                    el.addEventListener("click", function () {
+                        closePopup(popup);
+                    });
+                });
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key !== "Escape") return;
+                document.querySelectorAll(".c-popup.is-open").forEach(closePopup);
+            });
+        })();
+    </script>
+</body>
+
+</html>
