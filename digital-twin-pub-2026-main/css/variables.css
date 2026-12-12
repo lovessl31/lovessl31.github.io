@@ -1,0 +1,111 @@
+
+:root {
+
+   /* Color =============================================================================  */
+
+    --color-bg: #0E192B;
+    --color-card-bg : rgba(14,25,43, 0.75);
+    --color-surface: #121C2B;
+    --color-line: #24344B;
+    --color-border: rgba(116, 141, 173, 0.3);
+
+    /* 텍스트 */
+    --color-text-white: #FFFFFF;        /* 핵심 숫자, 강조 타이틀 */
+    --color-text-primary: #F3F7FF;      /* 기본 밝은 글자 */
+    --color-text-secondary: #CBD5E1;    /* 라벨, 상태변경 */
+    --color-text-sub: #95A6BF;          /* 보조 설명, 정지 텍스트 */
+    --color-text-muted: #64748B;        /* 흐린 정보, 정지 아이콘 */
+
+    /* 포인트 */
+    --color-point: #00E5FF;
+    --color-point-deep: #0055FF;
+    --color-goal: #E0D48D;
+
+    /* 공통 상태 */
+    --color-success: #34D399;
+    --color-danger: #F43F5E;
+    --color-danger-soft: #F87171;
+    --color-warning: #F97316;
+    --color-caution: #FACC15;
+    --color-repair: #F59E0B;
+
+    /* 공정 상태 */
+    --status-run: var(--color-point);             /* 진행, 가동 */
+    --status-done: var(--color-success);          /* 완료 */
+    --status-stop: var(--color-text-muted);       /* 정지 아이콘 */
+    --status-stop-text: var(--color-text-sub);    /* 정지 텍스트 */
+    --status-idle: #E2E8F0;                       /* 대기 */
+    --status-error: var(--color-danger);          /* 이상, 알람 */
+    --status-repair: var(--color-repair);         /* 수리중 */
+
+    /* 통합 알람 */
+    --alarm-urgent: var(--color-danger);            /* 긴급 */
+    --alarm-warning: var(--color-warning);          /* 경고 */
+    --alarm-caution: var(--color-caution);          /* 주의, 대기 */
+    --alarm-threshold: var(--color-danger-soft);    /* 임계치 초과, 알람 */
+    --alarm-change: var(--color-text-secondary);    /* 상태변경 */
+    --alarm-disconnect: #FB923C;                    /* 통신단절 */
+
+    /* 에너지 차트. 밝은 순서로 6단계 */
+    --chart-1: var(--color-point);
+    --chart-2: var(--color-point-deep);
+    --chart-3: var(--color-text-muted);
+    --chart-4: #475569;
+    --chart-5: #334155;
+    --chart-6: var(--color-line);
+    --gradient-chart: linear-gradient(90deg, var(--chart-2) 0%, var(--chart-1) 100%);
+
+
+    /* Typography =============================================================================  */
+
+    --font-family-base: "Pretendard", "Noto Sans KR", system-ui, sans-serif;   
+    --font-family-point: "A2Z", "Pretendard", sans-serif;                
+    --font-family-num: "JetBrains Mono", system-ui, sans-serif;
+
+    --font-size-xxs: 1.1rem;
+    --font-size-xs: 1.2rem;
+    --font-size-sm: 1.4rem;
+    --font-size-base: 1.6rem;
+    --font-size-lg: 1.8rem;
+    --font-size-xl: 2.0rem;
+    --font-size-2xl: 2.4rem;
+    --font-size-3xl: 3.2rem;
+    --font-size-4xl: 4.0rem;
+    --font-size-6xl: 6.0rem;
+
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.2;
+    --line-height-base: 1.5;
+    --line-height-loose: 1.8;
+
+
+    /* Border Radius =============================================================================  */
+
+    --radius-xs: 0.4rem;
+    --radius-sm: 0.6rem;
+    --radius-md: 0.8rem;
+    --radius-lg: 1.0rem;
+    --radius-xl: 1.2rem;
+    --radius-2xl: 1.6rem;
+    --radius-full: 9999px;
+
+
+    /* Layout =============================================================================  */
+
+    --l-top-nav-h: 8rem;
+    --l-side-nav-w: 7.6rem;
+    --l-side-nav-w-expanded: 26rem;
+    --l-panel-w: 35rem;
+    --l-hud-gap: 1.6rem;
+    --l-panel-gap: 1.2rem;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
+    <meta charset="UTF-8">
+
+    <title>디지털트윈 통합관제 플랫폼</title>
+
+    <!-- CSS 링크 -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"/>
+    <link rel="stylesheet" type="text/css" href="./css/reset.css">
+    <link rel="stylesheet" type="text/css" href="./css/variables.css">
+    <link rel="stylesheet" type="text/css" href="./css/layout.css">
+    <link rel="stylesheet" type="text/css" href="./css/common.css">
+    <link rel="stylesheet" type="text/css" href="./css/main.css">
+    
+    <!-- JS 링크 -->
+    <script src="./js/common.js" defer></script>
+    <script src="./js/main.js" defer></script>
+</head>
+<body>
+
+    <div class="bg-intro">
+        <div class="bg-intro__overlay" aria-hidden="true"></div>
+        <div class="bg-intro__brand">
+            <div class="bg-intro__brand-inner">
+                <div class="bg-intro__badge">
+                    BATTERY SMART FACTORY
+                </div>
+                <div class="bg-intro__title">
+                    <span class="bg-intro__title-sub">지클 선도형 R&D 과제</span>
+                    <h1 class="bg-intro__title-main">디지털 트윈 통합관제</h1>
+                    <span class="bg-intro__title-desc">DIGITAL TWIN / INTEGRATED CONTROL</span>
+                </div>
+                <div class="bg-intro__copyright">
+                    © 2026 UCUBE Co., Ltd. All rights reserved.
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-intro__form">
+            <!--
+                [로그인 상태 전환]
+                - 정상: class="login-form"
+                - 실패: class="login-form login-form--error"
+                  · 상단 알림(.login-form__alert) 노출
+                  · 입력값은 유지, 필드에 c-field--error / 빨간 테두리 사용하지 않음
+                  · 확인용 예시: class에 login-form--error 추가 후 value="user01" 등 입력값 넣기
+            -->
+            <form class="login-form" id="form-login" action="#" method="post">
+                <div class="login-form__header">
+                    <h2 class="login-form__title">시스템 로그인</h2>
+                    <p class="login-form__desc">등록된 관리자 계정으로 로그인 해주세요.</p>
+                </div>
+
+                <!-- 로그인 실패 시에만 노출 (login-form--error) -->
+                <div class="c-alert c-alert--danger login-form__alert" id="login-error" role="alert">
+                    <i class="ph-fill ph-warning" aria-hidden="true"></i>
+                    <p class="c-alert__text">아이디 또는 비밀번호가 올바르지 않습니다.</p>
+                </div>
+
+                <div class="login-form__fields">
+                    <div class="c-field">
+                        <label class="c-field__label" for="login-id">아이디</label>
+                        <div class="c-field__control c-field__control--icon">
+                            <i class="ph ph-user c-field__icon c-field__icon--leading" aria-hidden="true"></i>
+                            <input
+                                type="text"
+                                class="c-input"
+                                id="login-id"
+                                name="userId"
+                                placeholder="아이디를 입력하세요"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+                    </div>
+                    <div class="c-field">
+                        <label class="c-field__label" for="login-password">비밀번호</label>
+                        <div class="c-field__control c-field__control--icon c-field__control--password">
+                            <i class="ph ph-lock c-field__icon c-field__icon--leading" aria-hidden="true"></i>
+                            <input
+                                type="password"
+                                class="c-input"
+                                id="login-password"
+                                name="password"
+                                placeholder="비밀번호를 입력하세요"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" class="c-field__toggle" data-password-toggle aria-label="비밀번호 표시">
+                                <i class="ph ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="c-btn c-btn--primary login-form__submit">로그인</button>
+                <div class="login-form__divider" aria-hidden="true"></div>
+                <div class="login-form__footer">
+                    <a href="#" class="login-form__reset">비밀번호 재설정</a>
+                    <p class="login-form__help">계정이 필요하면 <strong>관리자에게 요청</strong>해 주세요.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

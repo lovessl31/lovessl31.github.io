@@ -1,0 +1,81 @@
+@font-face {
+    font-family: 'A2Z 1';
+    src: url('-1Thin.woff2') format('woff2'),
+        url('-1Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 2';
+    src: url('-2ExtraLight.woff2') format('woff2'),
+        url('-2ExtraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 3';
+    src: url('-3Light.woff2') format('woff2'),
+        url('-3Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 4';
+    src: url('-4Regular.woff2') format('woff2'),
+        url('-4Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 5';
+    src: url('-5Medium.woff2') format('woff2'),
+        url('-5Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 6';
+    src: url('-6SemiBold.woff2') format('woff2'),
+        url('-6SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 7';
+    src: url('-7Bold.woff2') format('woff2'),
+        url('-7Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 8';
+    src: url('-8ExtraBold.woff2') format('woff2'),
+        url('-8ExtraBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'A2Z 9';
+    src: url('-9Black.woff2') format('woff2'),
+        url('-9Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+

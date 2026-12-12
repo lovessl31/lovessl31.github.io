@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
+    <meta charset="UTF-8">
+
+    <title>디지털트윈 통합관제 플랫폼</title>
+
+    <!-- CSS 링크 -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"/>
+    <link rel="stylesheet" type="text/css" href="./css/reset.css">
+    <link rel="stylesheet" type="text/css" href="./css/variables.css">
+    <link rel="stylesheet" type="text/css" href="./css/layout.css">
+    <link rel="stylesheet" type="text/css" href="./css/common.css">
+    <link rel="stylesheet" type="text/css" href="./css/main.css">
+    <link rel="stylesheet" type="text/css" href="./css/sub.css">
+    
+    <!-- JS 링크 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+    <script src="./js/common.js" defer></script>
+    <script src="./js/main.js" defer></script>
+    <script src="./js/sub.js" defer></script>
+</head>
+<body>
+
+    <div class="l-app">
+        <!-- 배경 스테이지 (임시 이미지 → 추후 3D) -->
+        <div class="l-stage" aria-hidden="true"></div>
+        <!-- 플로팅 HUD -->
+        <div class="l-hud">
+
+            <!-- 헤더 -->
+            <header class="l-header">
+                <div class="l-header__inner">
+                    <!-- 왼쪽 영역 -->
+                    <div class="l-header__left">
+
+                        <!-- 로고 -->
+                        <div class="l-header__logo">
+                            <h1 class="l-header__title">디지털트윈 통합관제</h1>
+                            <p class="l-header__desc">DIGITAL TWIN / INTEGRATED CONTROL</p>
+                        </div>
+
+                        <!-- 서브타이틀 -->
+                        <div class="l-header__page-title">
+                            통합현황
+                        </div>
+                    </div>
+
+                    <!-- 오른쪽 영역 -->
+                    <div class="l-header__right">
+
+                        <!-- 데이터 기준 시각 -->
+                        <div class="l-header__time">
+                            <span class="l-header__time-label">데이터 기준 시각</span>
+                            <span class="l-header__time-value">2024.10.15 14:32:08</span>
+                        </div>  
+
+                        <!-- 로그인 사용자 (공통 드롭다운 메뉴) -->
+                        <div class="c-dropdown" data-c-dropdown>
+                            <button
+                                type="button"
+                                class="c-dropdown__trigger"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-controls="user-menu"
+                            >
+                                <span class="c-dropdown__icon">
+                                    <i class="ph-bold ph-user" aria-hidden="true"></i>
+                                </span>
+                                <span class="c-dropdown__label">관리자</span>
+                                <i class="ph-bold ph-caret-down" aria-hidden="true"></i>
+                            </button>
+
+                            <ul class="c-dropdown__menu" id="user-menu" role="menu" hidden>
+                                <li role="none">
+                                    <button type="button" class="c-dropdown__item" role="menuitem" data-action="profile">
+                                        내 정보 조회·수정
+                                    </button>
+                                </li>
+                                <li role="none">
+                                    <button type="button" class="c-dropdown__item" role="menuitem" data-action="password">
+                                        비밀번호 변경
+                                    </button>
+                                </li>
+                                <li role="none">
+                                    <button type="button" class="c-dropdown__item" role="menuitem" data-action="withdraw">
+                                        회원 탈퇴
+                                    </button>
+                                </li>
+                                <li role="none">
+                                    <button type="button" class="c-dropdown__item" role="menuitem" data-action="logout">
+                                        로그아웃
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- header 종료 -->
+
+            <!-- 사이드 메뉴 -->
+            <nav class="l-sidebar" data-l-sidebar aria-label="메인 메뉴">
+                <div class="l-sidebar__head">
+                    <span class="l-sidebar__title">MAIN MENU</span>
+                    <button
+                        type="button"
+                        class="l-sidebar__toggle"
+                        data-l-sidebar-toggle
+                        aria-expanded="false"
+                        aria-label="메뉴 펼치기"
+                    >
+                        <i class="ph-bold ph-caret-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <ul class="l-sidebar__list">
+                    <!-- 통합현황 -->
+                    <li class="l-sidebar__item is-active">
+                        <a href="#" class="l-sidebar__link" aria-current="page">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_home.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">통합현황</span>
+                        </a>
+                    </li>
+
+                    <!-- 3D 공장관제 -->
+                    <li class="l-sidebar__item has-children">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_3d.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">3D 공장관제</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="./index.html" class="l-sidebar__sub-link">3D 공장 현황</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">DT 구성 도구</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 설비·공정 분석 -->
+                    <li class="l-sidebar__item has-children">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_chart.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">설비·공정 분석</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">설비 현황</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">Cycle Time 분석</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">생산·OEE 분석</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 품질·AI -->
+                    <li class="l-sidebar__item has-children">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_ai.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">품질·AI</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">품질 현황·예측</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">AI 추천 제어값</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">예지보전</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">공정 최적화</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">설비 제어</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 통합 알람 -->
+                    <li class="l-sidebar__item has-children">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_bell.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">통합 알람</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">알람 현황</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 시뮬레이션 -->
+                    <li class="l-sidebar__item">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_simulation.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">시뮬레이션</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">생산 예측</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">What-if 시나리오</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">가상 시운전</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">대응 권고안</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 에너지 현황 -->
+                    <li class="l-sidebar__item">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_energy.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">에너지 현황</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">에너지 사용·절감 현황</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 데이터·보안관리 -->
+                    <li class="l-sidebar__item has-children">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_data.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">데이터·보안관리</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">데이터 품질·연계</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">보안·접근 이력</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 시스템 관리 -->
+                    <li class="l-sidebar__item has-children">
+                        <button type="button" class="l-sidebar__link" data-l-sidebar-accordion aria-expanded="false">
+                            <span class="l-sidebar__icon">
+                                <img src="./img/main/ic_sidenav_system.png" alt="">
+                            </span>
+                            <span class="l-sidebar__label">시스템 관리</span>
+                            <i class="ph-bold ph-caret-right l-sidebar__caret" aria-hidden="true"></i>
+                        </button>
+                        <ul class="l-sidebar__sub" hidden>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">권한 관리</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">기준정보 관리</a>
+                            </li>
+                            <li class="l-sidebar__sub-item">
+                                <a href="#" class="l-sidebar__sub-link">시스템 로그</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <!-- 사이드 메뉴 종료 -->
+
+
+            <!-- 중앙 뷰 전환 (전체 라인 / 3D 현황) -->
+            <div class="l-view-switch">
+                <div class="l-view-switch__tabs">
+                    <div class="l-view-switch__dropdown" data-c-dropdown>
+                        <button
+                            type="button"
+                            class="l-view-switch__tab is-active c-dropdown__trigger"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="line-menu"
+                        >
+                            <span class="l-view-switch__tab-label">전체 라인</span>
+                            <i class="ph-bold ph-caret-down" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="l-view-switch__menu c-dropdown__menu" id="line-menu" role="listbox" hidden>
+                            <div class="l-view-switch__search">
+                                <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                                <input
+                                    type="search"
+                                    class="l-view-switch__search-input"
+                                    placeholder="라인 검색"
+                                    aria-label="라인 검색"
+                                >
+                            </div>
+                            <ul class="l-view-switch__list">
+                                <li>
+                                    <button type="button" class="l-view-switch__option is-selected" role="option" aria-selected="true">
+                                        <span>전체 라인</span>
+                                        <i class="ph-bold ph-check" aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="l-view-switch__option" role="option" aria-selected="false">
+                                        <span>라인 A</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="l-view-switch__option" role="option" aria-selected="false">
+                                        <span>라인 B</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button type="button" class="l-view-switch__option" role="option" aria-selected="false">
+                                        <span>라인 C</span>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button type="button" class="l-view-switch__tab">
+                        <span class="l-view-switch__tab-label">3D 현황</span>
+                    </button>
+                </div>
+            </div>
+            <!-- 중앙 뷰 전환 종료 -->
+
+            <!-- 왼쪽 카드 패널 -->
+            <section class="l-panel l-panel--left" aria-label="좌측 현황">
+                <article class="l-panel__card l-panel__card--fit">
+
+                    <!-- 공통 헤더 -->
+                    <header class="c-card-head">
+                        <div class="c-card-head__title">
+                            <img class="c-card-head__icon" src="./img/main/ic_card_chart.png" alt="" aria-hidden="true">
+                            <h2 class="c-card-head__text">KPI 현황</h2>
+                        </div>
+                        <a href="#" class="c-card-head__link">
+                            설비·공정 분석
+                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </header>
+                    <!-- 카드별 컨텐츠만 교체 -->
+                    <div class="l-panel__card-body">
+                        <div
+                            class="kpi-status"
+                            style="--kpi-value: 1248; --kpi-target: 1500; --kpi-max: 1800;"
+                        >
+                            <p class="kpi-status__label">실제 생산량 (금일 누적)</p>
+
+                            <div class="kpi-status__summary">
+                                <div class="kpi-status__amount">
+                                    <strong class="kpi-status__value">1,248</strong>
+                                    <span class="kpi-status__unit">/ 1,500 EA</span>
+                                </div>
+
+                                <div class="kpi-status__rate">
+                                    <span class="kpi-status__rate-label">달성률</span>
+                                    <strong class="kpi-status__rate-value">83.2%</strong>
+                                </div>
+                            </div>
+
+                            <div class="kpi-status__chart" aria-hidden="true">
+                                <div class="kpi-status__bar">
+                                    <span class="kpi-status__goal">목표 1,500</span>
+                                    <div class="kpi-status__track">
+                                        <div class="kpi-status__fill"></div>
+                                        <div class="kpi-status__marker"></div>
+                                    </div>
+                                </div>
+                                <div class="kpi-status__scale">
+                                    <span>0</span>
+                                    <span>600</span>
+                                    <span>1,200</span>
+                                    <span>1,800</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="l-panel__card">
+                    <!-- 공통 헤더 -->
+                    <header class="c-card-head">
+                        <div class="c-card-head__title">
+                            <img class="c-card-head__icon" src="./img/main/ic_card_oee.png" alt="" aria-hidden="true">
+                            <h2 class="c-card-head__text">OEE 현황</h2>
+                        </div>
+                        <a href="#" class="c-card-head__link">
+                            설비·공정 분석
+                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </header>
+                    <!-- 카드별 컨텐츠만 교체 -->
+                    <div class="l-panel__card-body">
+                        <div class="oee-status" data-oee-status>
+                            <div class="oee-status__summary">
+                                <div class="oee-status__label">설비종합효율(OEE)</div>
+                                <div class="oee-status__amount">
+                                    <strong class="oee-status__value" data-oee-total>76.5</strong>
+                                    <span class="oee-status__unit">%</span>
+                                </div>
+                            </div>
+
+                            <div class="oee-status__chart" aria-hidden="true">
+                                <div class="oee-waterfall">
+                                    <div class="oee-waterfall__plot">
+                                        <div
+                                            class="oee-waterfall__col oee-waterfall__col--solid"
+                                            data-oee-col="plan"
+                                            style="--oee-h: 100; --oee-bottom: 0;"
+                                        >
+                                            <div class="oee-waterfall__bar"></div>
+                                        </div>
+
+                                        <div
+                                            class="oee-waterfall__col oee-waterfall__col--loss"
+                                            data-oee-col="availability"
+                                            style="--oee-h: 8.6; --oee-bottom: 91.4;"
+                                        >
+                                            <span class="oee-waterfall__delta" data-oee-delta>-8.6</span>
+                                            <div class="oee-waterfall__box"></div>
+                                        </div>
+
+                                        <div
+                                            class="oee-waterfall__col oee-waterfall__col--loss"
+                                            data-oee-col="performance"
+                                            style="--oee-h: 11; --oee-bottom: 80.4;"
+                                        >
+                                            <span class="oee-waterfall__delta" data-oee-delta>-11.0</span>
+                                            <div class="oee-waterfall__box"></div>
+                                        </div>
+
+                                        <div
+                                            class="oee-waterfall__col oee-waterfall__col--loss"
+                                            data-oee-col="quality"
+                                            style="--oee-h: 3.9; --oee-bottom: 76.5;"
+                                        >
+                                            <span class="oee-waterfall__delta" data-oee-delta>-3.9</span>
+                                            <div class="oee-waterfall__box"></div>
+                                        </div>
+
+                                        <div
+                                            class="oee-waterfall__col oee-waterfall__col--solid oee-waterfall__col--result"
+                                            data-oee-col="oee"
+                                            style="--oee-h: 76.5; --oee-bottom: 0;"
+                                        >
+                                            <div class="oee-waterfall__bar"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="oee-waterfall__axis">
+                                        <div class="oee-waterfall__tick" data-oee-tick="plan">
+                                            <span class="oee-waterfall__tick-label">계획</span>
+                                            <strong class="oee-waterfall__tick-value" data-oee-tick-value>100%</strong>
+                                        </div>
+                                        <div class="oee-waterfall__tick" data-oee-tick="availability">
+                                            <span class="oee-waterfall__tick-label">가동률</span>
+                                            <strong class="oee-waterfall__tick-value" data-oee-tick-value>91.4%</strong>
+                                        </div>
+                                        <div class="oee-waterfall__tick" data-oee-tick="performance">
+                                            <span class="oee-waterfall__tick-label">성능률</span>
+                                            <strong class="oee-waterfall__tick-value" data-oee-tick-value>88.0%</strong>
+                                        </div>
+                                        <div class="oee-waterfall__tick" data-oee-tick="quality">
+                                            <span class="oee-waterfall__tick-label">품질률</span>
+                                            <strong class="oee-waterfall__tick-value" data-oee-tick-value>95.1%</strong>
+                                        </div>
+                                        <div class="oee-waterfall__tick oee-waterfall__tick--result" data-oee-tick="oee">
+                                            <span class="oee-waterfall__tick-label">OEE</span>
+                                            <strong class="oee-waterfall__tick-value" data-oee-tick-value>76.5%</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="oee-status__legend">
+                                    <li class="oee-status__legend-item">
+                                        <span class="oee-status__legend-swatch oee-status__legend-swatch--solid"></span>
+                                        시간·효율
+                                    </li>
+                                    <li class="oee-status__legend-item">
+                                        <span class="oee-status__legend-swatch oee-status__legend-swatch--loss"></span>
+                                        손실 (%p)
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="l-panel__card">
+                    <!-- 공통 헤더 -->
+                    <header class="c-card-head">
+                        <div class="c-card-head__title">
+                            <img class="c-card-head__icon" src="./img/main/ic_card_effect.png" alt="" aria-hidden="true">
+                            <h2 class="c-card-head__text">AI 생산량 예측</h2>
+                        </div>
+                        <a href="#" class="c-card-head__link">
+                            시뮬레이션
+                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </header>
+                    <!-- 카드별 컨텐츠만 교체 -->
+                    <div class="l-panel__card-body">
+                        <div class="ai-production">
+                            <div class="ai-production__top">
+                                <div class="ai-production__summary">
+                                    <div class="ai-production__label">향후 3시간 예측 생산량</div>
+                                    <div class="ai-production__amount">
+                                        <strong class="ai-production__value" data-ai-production-value>+412</strong>
+                                        <span class="ai-production__unit">EA</span>
+                                    </div>
+                                    <p class="ai-production__predict">
+                                        17:30 예상 누적
+                                        <span class="ai-production__predict-value">1,660 EA</span>
+                                    </p>
+                                </div>
+
+                                <ul class="ai-production__legend" aria-label="차트 범례">
+                                    <li class="ai-production__legend-item">
+                                        <span class="ai-production__legend-swatch ai-production__legend-swatch--actual" aria-hidden="true"></span>
+                                        실측
+                                    </li>
+                                    <li class="ai-production__legend-item">
+                                        <span class="ai-production__legend-swatch ai-production__legend-swatch--predict" aria-hidden="true"></span>
+                                        예측
+                                    </li>
+                                    <li class="ai-production__legend-item">
+                                        <span class="ai-production__legend-swatch ai-production__legend-swatch--target" aria-hidden="true"></span>
+                                        목표
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="ai-production__chart-wrap">
+                                <div
+                                    class="ai-production__chart"
+                                    data-ai-production-chart
+                                    role="img"
+                                    aria-label="AI 생산량 예측 차트"
+                                ></div>
+                                <span class="ai-production__chart-end" data-ai-production-end aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 오른쪽 카드 패널 -->
+            <section class="l-panel l-panel--right" aria-label="우측 현황">
+                <article class="l-panel__card l-panel__card--alarm">
+                    <!-- 공통 헤더 -->
+                    <header class="c-card-head">
+                        <div class="c-card-head__title">
+                            <img class="c-card-head__icon" src="./img/main/ic_card_bell.png" alt="" aria-hidden="true">
+                            <h2 class="c-card-head__text">통합 알람</h2>
+                        </div>
+                        <a href="#" class="c-card-head__link">
+                            통합 알람
+                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </header>
+                    
+                    <!-- 카드별 컨텐츠만 교체 (넘치면 카드 내부 스크롤) -->
+                    <div class="l-panel__card-body l-panel__card-body--scroll">
+                        <div class="alarm-status">
+                            <ul class="alarm-status__summary">
+                                <li class="alarm-status__summary-item">
+                                    <span class="alarm-status__summary-label">설비 알람</span>
+                                    <span class="alarm-status__summary-value">3<strong>건</strong></span>
+                                </li>
+                                <li class="alarm-status__summary-item">
+                                    <span class="alarm-status__summary-label">품질 알람</span>
+                                    <span class="alarm-status__summary-value">1<strong>건</strong></span>
+                                </li>                           
+                                <li class="alarm-status__summary-item">
+                                    <span class="alarm-status__summary-label">물류 알람</span>
+                                    <span class="alarm-status__summary-value">2<strong>건</strong></span>
+                                </li>
+                            </ul>
+
+                            <div class="alarm-status__featured">
+                                <div class="alarm-status__featured-head">
+                                    <span class="alarm-status__featured-badge">
+                                        <i class="ph-bold ph-warning" aria-hidden="true"></i>
+                                        긴급 · 설비 알람
+                                    </span>
+                                    <time class="alarm-status__featured-time" datetime="14:31:45">14:31:45</time>
+                                </div>
+                                <h3 class="alarm-status__featured-title">용접기 #2 전극 온도 상한 초과</h3>
+                                <p class="alarm-status__featured-desc">용접 공정 · 측정값 412℃ / 기준 380℃</p>
+                            </div>
+
+                            <ul class="alarm-status__list">
+                                <li class="alarm-status__list-item">
+                                    <a href="#" class="alarm-status__link alarm-status__link--warning">
+                                        <span class="alarm-status__dot"></span>
+                                        <span class="alarm-status__tag">물류</span>
+                                        <span class="alarm-status__text">AGV-03 경로 정체 2분 이상</span>
+                                        <time class="alarm-status__time" datetime="14:28">14:28</time>
+                                    </a>
+                                </li>
+                                <li class="alarm-status__list-item">
+                                    <a href="#" class="alarm-status__link alarm-status__link--warning">
+                                        <span class="alarm-status__dot"></span>
+                                        <span class="alarm-status__tag">품질</span>
+                                        <span class="alarm-status__text">적층 정렬 오차 기준 초과</span>
+                                        <time class="alarm-status__time" datetime="14:28">14:15</time>
+                                    </a>
+                                </li>
+                                <li class="alarm-status__list-item">
+                                    <a href="#" class="alarm-status__link alarm-status__link--caution">
+                                        <span class="alarm-status__dot"></span>
+                                        <span class="alarm-status__tag">설비</span>
+                                        <span class="alarm-status__text">로봇 R-04 그리퍼 압력 저하</span>
+                                        <time class="alarm-status__time" datetime="14:28">14:02</time>
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <div class="alarm-status__more">
+                                <a href="#" class="alarm-status__more-link">
+                                    전체 6건 보기
+                                    <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="l-panel__card l-panel__card--timeline">
+                    <!-- 공통 헤더 -->
+                    <header class="c-card-head">
+                        <div class="c-card-head__title">
+                            <img class="c-card-head__icon" src="./img/main/ic_card_time.png" alt="" aria-hidden="true">
+                            <h2 class="c-card-head__text">공정 이벤트 타임라인</h2>
+                        </div>
+                        <a href="#" class="c-card-head__link">
+                            통합 알람
+                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </header>
+                    <!-- 카드별 컨텐츠만 교체 -->
+                    <div class="l-panel__card-body l-panel__card-body--scroll">
+                    
+                        <ul class="event-timeline" data-event-timeline>
+                            <!-- 임계치 초과 -->
+                            <li class="event-timeline__item event-timeline__item--threshold">
+                                <span class="event-timeline__dot" aria-hidden="true"></span>
+                                <time class="event-timeline__time" datetime="14:32">14:32</time>
+                                <span class="event-timeline__badge">임계치 초과</span>
+                                <span class="event-timeline__device">용접기#2</span>
+                            </li>
+
+                            <!-- 상태 변경 → 대기 -->
+                            <li class="event-timeline__item event-timeline__item--change">
+                                <span class="event-timeline__dot" aria-hidden="true"></span>
+                                <time class="event-timeline__time" datetime="14:28">14:28</time>
+                                <span class="event-timeline__badge">상태 변경</span>
+                                <span class="event-timeline__detail">
+                                    <span class="event-timeline__device">적층기 #1</span>
+                                    <span class="event-timeline__from">가동</span>
+                                    <span class="event-timeline__arrow" aria-hidden="true">→</span>
+                                    <span class="event-timeline__state">대기</span>
+                                </span>
+                            </li>
+
+                            <!-- 통신 단절 -->
+                            <li class="event-timeline__item event-timeline__item--disconnect">
+                                <span class="event-timeline__dot" aria-hidden="true"></span>
+                                <time class="event-timeline__time" datetime="14:15">14:15</time>
+                                <span class="event-timeline__badge">통신 단절</span>
+                                <span class="event-timeline__device">AGV-03</span>
+                            </li>
+
+                            <!-- 상태 변경 → 알람 -->
+                            <li class="event-timeline__item event-timeline__item--change">
+                                <span class="event-timeline__dot" aria-hidden="true"></span>
+                                <time class="event-timeline__time" datetime="14:15">14:15</time>
+                                <span class="event-timeline__badge">상태 변경</span>
+                                <span class="event-timeline__detail">
+                                    <span class="event-timeline__device">로봇 R-04</span>
+                                    <span class="event-timeline__from">가동</span>
+                                    <span class="event-timeline__arrow" aria-hidden="true">→</span>
+                                    <span class="event-timeline__state">알람</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="l-panel__card l-panel__card--fit l-panel__card--energy">
+                    <!-- 공통 헤더 -->
+                    <header class="c-card-head">
+                        <div class="c-card-head__title">
+                            <img class="c-card-head__icon" src="./img/main/ic_card_energy.png" alt="" aria-hidden="true">
+                            <h2 class="c-card-head__text">에너지 현황</h2>
+                        </div>
+                        <a href="#" class="c-card-head__link">
+                            에너지 현황
+                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </header>
+                    <!-- 카드별 컨텐츠만 교체 -->
+                    <div class="l-panel__card-body">
+                        <div class="energy-status">
+                            <div class="energy-status__summary">
+                                <div class="energy-status__metric">
+                                    <p class="energy-status__label">금일 에너지 소비량</p>
+                                    <div class="energy-status__amount">
+                                        <strong class="energy-status__value">1,842</strong>
+                                        <span class="energy-status__unit">kWh</span>
+                                    </div>
+                                </div>
+
+                                <div class="energy-status__metric energy-status__metric--saving">
+                                    <p class="energy-status__label">에너지 절감량</p>
+                                    <div class="energy-status__amount">
+                                        <strong class="energy-status__value">- 126</strong>
+                                        <span class="energy-status__unit">kWh</span>
+                                        <span class="energy-status__badge">
+                                            <i class="ph-bold ph-arrow-down" aria-hidden="true"></i>
+                                            6.4%
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 공정별 에너지 비율 차트 (JS가 데이터로 세그먼트·콜아웃·범례 렌더) -->
+                            <div class="energy-status__chart" data-energy-chart>
+                                <div class="energy-status__callouts" data-energy-callouts aria-hidden="true"></div>
+                                <div
+                                    class="energy-status__track"
+                                    data-energy-bar
+                                    role="img"
+                                    aria-label="공정별 에너지 소비 비율"
+                                ></div>
+                                <ul class="energy-status__legend" data-energy-legend></ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 하단 패널 -->
+            <section class="l-bottom" aria-label="설비·로봇 현황">
+                <article class="l-bottom__card">
+                    <div class="asset-status">
+                        <!-- 설비 -->
+                        <div class="asset-status__row">
+                            <div class="asset-status__meta">
+                                <strong class="asset-status__title">설비</strong>
+                                <span class="asset-status__total">전체 <strong>24</strong></span>
+                            </div>
+
+                            <!-- 막대 비율 차트 (flex 값 = 건수) -->
+                            <div
+                                class="asset-status__track"
+                                role="img"
+                                aria-label="설비 상태 비율: 가동 18, 대기 3, 일시정지 1, 알람 1, 수리중 1"
+                            >
+                                <span class="asset-status__seg asset-status__seg--run" style="flex: 18"></span>
+                                <span class="asset-status__seg asset-status__seg--idle" style="flex: 3"></span>
+                                <span class="asset-status__seg asset-status__seg--pause" style="flex: 1"></span>
+                                <span class="asset-status__seg asset-status__seg--error" style="flex: 1"></span>
+                                <span class="asset-status__seg asset-status__seg--repair" style="flex: 1"></span>
+                            </div>
+                            
+                            <!-- 범례 -->
+                            <ul class="asset-status__legend">
+                                <li class="asset-status__legend-item asset-status__legend-item--run">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_run.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">가동</span>
+                                    <span class="asset-status__legend-value">18</span>
+                                </li>
+                                <li class="asset-status__legend-item asset-status__legend-item--idle">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_ready.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">대기</span>
+                                    <span class="asset-status__legend-value">3</span>
+                                </li>
+                                <li class="asset-status__legend-item asset-status__legend-item--pause">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_stop.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">일시정지</span>
+                                    <span class="asset-status__legend-value">1</span>
+                                </li>
+                                <li class="asset-status__legend-item asset-status__legend-item--error">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_error.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">알람</span>
+                                    <span class="asset-status__legend-value">1</span>
+                                </li>
+                                <li class="asset-status__legend-item asset-status__legend-item--repair">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_fix.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">수리중</span>
+                                    <span class="asset-status__legend-value">1</span>
+                                </li>
+                            </ul>
+                        </div>
+
+
+                        <!-- 로봇 -->
+                        <div class="asset-status__row">
+                            <div class="asset-status__meta">
+                                <strong class="asset-status__title">로봇</strong>
+                                <span class="asset-status__total">전체 <strong>08</strong></span>
+                            </div>
+
+                            <!-- 막대 비율 차트 (flex 값 = 건수, 0건은 .is-empty) -->
+                            <div
+                                class="asset-status__track"
+                                role="img"
+                                aria-label="로봇 상태 비율: 가동 6, 대기 1, 일시정지 0, 알람 1, 수리중 0"
+                            >
+                                <span class="asset-status__seg asset-status__seg--run" style="flex: 6"></span>
+                                <span class="asset-status__seg asset-status__seg--idle" style="flex: 1"></span>
+                                <span class="asset-status__seg asset-status__seg--pause is-empty" style="flex: 0"></span>
+                                <span class="asset-status__seg asset-status__seg--error" style="flex: 1"></span>
+                                <span class="asset-status__seg asset-status__seg--repair is-empty" style="flex: 0"></span>
+                            </div>
+                            
+                            <!-- 범례 -->
+                            <ul class="asset-status__legend">
+                                <li class="asset-status__legend-item asset-status__legend-item--run">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_run.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">가동</span>
+                                    <span class="asset-status__legend-value">06</span>
+                                </li>
+                                <li class="asset-status__legend-item asset-status__legend-item--idle">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_ready.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">대기</span>
+                                    <span class="asset-status__legend-value">1</span>
+                                </li>
+                                
+                                <!-- 수치가 0일때 .is-empty 클래스 추가 -->
+                                <li class="asset-status__legend-item asset-status__legend-item--pause is-empty">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_stop.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">일시정지</span>
+                                    <span class="asset-status__legend-value">0</span>
+                                </li>
+                                <li class="asset-status__legend-item asset-status__legend-item--error">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_error.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">알람</span>
+                                    <span class="asset-status__legend-value">1</span>
+                                </li>
+
+                                <li class="asset-status__legend-item asset-status__legend-item--repair is-empty">
+                                    <span class="asset-status__legend-icon">
+                                        <img src="./img/main/ic_status_fix.png" alt="" aria-hidden="true">
+                                    </span>
+                                    <span class="asset-status__legend-text">수리중</span>
+                                    <span class="asset-status__legend-value">0</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </section>            
+        </div>
+    </div>
+
+    <!-- 공통 딤 -->
+    <div class="c-modal-backdrop" data-c-modal-backdrop hidden></div>
+
+    <!-- 내 정보 조회·수정 -->
+    <div
+        class="c-modal"
+        id="modal-profile"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-profile-title"
+        hidden
+    >
+        <div class="c-modal__dialog">
+            <div class="c-modal__header">
+                <h2 class="c-modal__title" id="modal-profile-title">내 정보 조회· 수정</h2>
+                <button type="button" class="c-modal__close" data-c-modal-close aria-label="닫기">
+                    <i class="ph-bold ph-x" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="c-modal__body">
+                <form class="c-form" id="form-profile">
+                    <!-- 아이디 (수정 불가) -->
+                    <div class="c-field">
+                        <label class="c-field__label" for="profile-id">아이디</label>
+                        <div class="c-field__control c-field__control--readonly">
+                            <input
+                                type="text"
+                                class="c-input"
+                                id="profile-id"
+                                name="userId"
+                                value="admin_123"
+                                readonly
+                            >
+                            <i class="ph-bold ph-lock-simple c-field__icon" aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <!-- 이름 -->
+                    <div class="c-field">
+                        <label class="c-field__label" for="profile-name">이름</label>
+                        <div class="c-field__control">
+                            <input
+                                type="text"
+                                class="c-input"
+                                id="profile-name"
+                                name="userName"
+                                value="김관리"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- 이메일 -->
+                    <div class="c-field">
+                        <label class="c-field__label" for="profile-email">이메일</label>
+                        <div class="c-field__control">
+                            <input
+                                type="email"
+                                class="c-input"
+                                id="profile-email"
+                                name="userEmail"
+                                value="admin@u-cube.co.kr"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- 소속 -->
+                    <div class="c-field">
+                        <label class="c-field__label" for="profile-org">소속</label>
+                        <div class="c-field__control">
+                            <input
+                                type="text"
+                                class="c-input"
+                                id="profile-org"
+                                name="userOrg"
+                                value="유큐브"
+                            >
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="c-modal__footer">
+                <button type="button" class="c-btn" data-c-modal-close>취소</button>
+                <button type="submit" class="c-btn c-btn--primary" form="form-profile">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 비밀번호 변경 -->
+    <div
+        class="c-modal"
+        id="modal-password"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-password-title"
+        hidden
+    >
+        <div class="c-modal__dialog">
+            <div class="c-modal__header">
+                <h2 class="c-modal__title" id="modal-password-title">비밀번호 변경</h2>
+                <button type="button" class="c-modal__close" data-c-modal-close aria-label="닫기">
+                    <i class="ph-bold ph-x" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="c-modal__body">
+                <form class="c-form" id="form-password">
+                    <!-- 현재 비밀번호 -->
+                    <div class="c-field">
+                        <label class="c-field__label" for="password-current">현재 비밀번호</label>
+                        <div class="c-field__control c-field__control--password">
+                            <input type="password" class="c-input" id="password-current" name="currentPassword" placeholder="현재 비밀번호를 입력해주세요.">
+                            <button type="button" class="c-field__toggle" data-password-toggle aria-label="비밀번호 표시">
+                                <i class="ph-bold ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 새 비밀번호 -->
+                    <div class="c-field">
+                        <label class="c-field__label" for="password-new">새 비밀번호</label>
+                        <div class="c-field__control c-field__control--password">
+                            <input type="password" class="c-input" id="password-new" name="newPassword" placeholder="새 비밀번호를 입력해주세요.">
+                            <button type="button" class="c-field__toggle" data-password-toggle aria-label="비밀번호 표시">
+                                <i class="ph-bold ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 새 비밀번호 확인 (불일치 에러 상태) -->
+                    <div class="c-field c-field--error">
+                        <label class="c-field__label" for="password-confirm">새 비밀번호 확인</label>
+                        <div class="c-field__control c-field__control--password">
+                            <input
+                                type="password"
+                                class="c-input"
+                                id="password-confirm"
+                                name="confirmPassword"
+                                value="12345678"
+                                placeholder="새 비밀번호를 다시 입력해주세요."
+                                aria-invalid="true"
+                                aria-describedby="password-confirm-error"
+                            >
+                            <button type="button" class="c-field__toggle" data-password-toggle aria-label="비밀번호 표시">
+                                <i class="ph-bold ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p class="c-field__error" id="password-confirm-error" role="alert">
+                            <i class="ph-fill ph-warning-circle" aria-hidden="true"></i>
+                            <span>비밀번호가 일치하지 않습니다.</span>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="c-modal__footer">
+                <button type="button" class="c-btn" data-c-modal-close>취소</button>
+                <button type="submit" class="c-btn c-btn--primary" form="form-password">변경</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 회원탈퇴 -->
+    <div
+        class="c-modal"
+        id="modal-withdraw"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-withdraw-title"
+        hidden
+    >
+        <div class="c-modal__dialog">
+            <div class="c-modal__header">
+                <h2 class="c-modal__title" id="modal-withdraw-title">회원탈퇴</h2>
+                <button type="button" class="c-modal__close" data-c-modal-close aria-label="닫기">
+                    <i class="ph-bold ph-x" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="c-modal__body">
+                <div class="c-alert c-alert--danger" role="alert">
+                    <i class="ph-bold ph-warning" aria-hidden="true"></i>
+                    <p class="c-alert__text">회원 탈퇴 시 계정 정보가 삭제되며 복구할 수 없습니다.<br> 계속 하시겠습니까?</p>
+                  </div>
+                  <form class="c-form" id="form-withdraw">
+                    <div class="c-field">
+                        <label class="c-field__label" for="withdraw-password">비밀번호 확인</label>
+                        <div class="c-field__control c-field__control--password">
+                            <input type="password" class="c-input" id="withdraw-password" name="password" placeholder="비밀번호를 입력해주세요.">
+                            <button type="button" class="c-field__toggle" data-password-toggle aria-label="비밀번호 표시">
+                                <i class="ph-bold ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                  </form>
+            </div>
+            <div class="c-modal__footer">
+                <button type="button" class="c-btn" data-c-modal-close>취소</button>
+                <button type="submit" class="c-btn c-btn--danger" form="form-withdraw">탈퇴</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
